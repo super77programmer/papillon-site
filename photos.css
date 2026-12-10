@@ -1,0 +1,13 @@
+/* catalogue photography: one plate, cropped by position */
+.ph{background-image:url(photos.jpg);background-size:400% 300%;background-repeat:no-repeat}
+.ph-corporate-gifts{background-position:0.0000% 0.0000%}
+.ph-gift-boxes{background-position:33.3333% 0.0000%}
+.ph-logo-chocolates{background-position:66.6667% 0.0000%}
+.ph-desk-pieces{background-position:100.0000% 0.0000%}
+.ph-portfolios-stationery{background-position:0.0000% 50.0000%}
+.ph-branded-sets{background-position:33.3333% 50.0000%}
+.ph-pens-accessories{background-position:66.6667% 50.0000%}
+.ph-totes-pins-lamps{background-position:100.0000% 50.0000%}
+.ph-executive-portfolios{background-position:0.0000% 100.0000%}
+.ph-favors{background-position:33.3333% 100.0000%}
+.ph-ramadan-boxes{background-position:66.6667% 100.0000%}
