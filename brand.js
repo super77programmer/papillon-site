@@ -1,24 +1,34 @@
 /* ==========================================================================
    PAPILLON · brand
-   The one file to touch when the real identity arrives.
-   Name, wordmark, enquiry route, and the palette override all live here.
+   The one file to touch when the identity changes.
+   Palette read from the logo: deep purple #582D6E and mauve #BA6EA0.
    ========================================================================== */
 window.BRAND = {
   name: 'Papillon',
   legal: 'Papillon',
+  eyebrow: 'Corporate gifts \u00b7 Catalog 2026',
   group: 'Aphrodite Holding',
   groupUrl: 'https://aphroditeholding.com',
 
-  /* Enquiry route. Set enquiryEmail to Papillon's own address when it exists;
-     until then the enquiry panel falls back to the group switchboard. */
+  /* the real contact printed on the back of the catalogue */
+  contactName: 'Nada Salama',
+  phone: '+20 12 21427887',
+  phoneLabel: 'Nada Salama',
+  facebook: 'https://facebook.com/papillon.uniforms',
+  facebookLabel: 'facebook.com/papillon.uniforms',
   enquiryEmail: '',
-  phone: '+44 (0) 207 039 8500',
-  phoneLabel: 'Group switchboard',
 
-  /* Optional: a logo image URL. When empty the drawn wing mark is used. */
-  logoUrl: '',
+  /* the logo that ships in the repo */
+  logoUrl: 'logo.png',
 
-  /* Optional palette override, any CSS custom property.
-     Example: { '--champagne': '#C9A227', '--oxblood': '#5E1B24' } */
-  palette: {}
+  /* palette, straight off the mark */
+  palette: {
+    '--ink': '#150C1B',
+    '--ink-2': '#1C1124',
+    '--ink-3': '#261630',
+    '--mauve': '#BA6EA0',
+    '--purple': '#582D6E',
+    '--champagne': '#BA6EA0',
+    '--oxblood': '#582D6E'
+  }
 };
