@@ -165,8 +165,9 @@
       tx = (e.clientX / window.innerWidth - 0.5) * 2;
       ty = (e.clientY / window.innerHeight - 0.5) * 2;
       if (mark && window.innerWidth > 820) {
-        mark.style.setProperty('--mx', (-tx * 16).toFixed(1));
-        mark.style.setProperty('--my', (-ty * 10).toFixed(1));
+        mark.style.setProperty('--mx', (-tx * 22).toFixed(1));
+        mark.style.setProperty('--my', (-ty * 14).toFixed(1));
+        mark.style.setProperty('--rot', (-tx * 2.6).toFixed(2));
       }
     }, { passive: true });
 
@@ -201,7 +202,13 @@
   /* ---------- 3. reveals ---------- */
   function initReveals() {
     var items = [].slice.call(doc.querySelectorAll('.sect__head, .range__row, .card, .why__item, .step, .contact__head, .form, .why__wing'));
-    items.forEach(function (el) { el.classList.add('reveal'); });
+    items.forEach(function (el) {
+      el.classList.add('reveal');
+      if (!el.hasAttribute('data-i') && el.parentNode) {
+        var sibs = [].slice.call(el.parentNode.children).filter(function (n) { return n.classList.contains('reveal'); });
+        el.setAttribute('data-i', sibs.indexOf(el));
+      }
+    });
 
     if (!('IntersectionObserver' in window)) {
       items.forEach(function (el) { el.classList.add('in'); });
@@ -278,6 +285,45 @@
     });
   }
 
+  /* ---------- 5b. springs ---------- */
+  function initSprings() {
+    var mark = doc.getElementById('mark');
+    var hero = doc.getElementById('hero');
+
+    /* the butterfly flutters when you go for the first button */
+    if (mark && hero) {
+      var flutter = function () {
+        mark.classList.remove('is-flutter');
+        void mark.offsetWidth;
+        mark.classList.add('is-flutter');
+        window.setTimeout(function () { mark.classList.remove('is-flutter'); }, 1900);
+      };
+      [].slice.call(hero.querySelectorAll('.btn')).forEach(function (b) {
+        b.addEventListener('pointerenter', flutter);
+      });
+      hero.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('.btn, a')) return;
+        flutter();
+      });
+    }
+
+    /* the wing beside the reasons rocks with the scroll */
+    var wing = doc.querySelector('.why__wing');
+    if (!wing) return;
+    var last = window.scrollY || 0, cur = 0, raf = null;
+    function tick() {
+      raf = null;
+      var y = window.scrollY || window.pageYOffset;
+      var v = y - last;
+      last = y;
+      cur += (Math.max(-1, Math.min(1, v / 90)) - cur) * 0.35;
+      wing.style.setProperty('--rock', (cur * 2.4).toFixed(2));
+    }
+    window.addEventListener('scroll', function () {
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+  }
+
   /* ---------- 6. boot ---------- */
   function boot() {
     applyBrand();
@@ -285,6 +331,7 @@
     initReveals();
     initBar();
     initForm();
+    initSprings();
     doc.body.classList.remove('is-loading');
     /* the entrance should never depend on a paint tick: mark it ready on the
        next frame, and again on a timer in case frames are throttled */
