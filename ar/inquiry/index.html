@@ -375,7 +375,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   function syncLocaleLinks() {
     document.querySelectorAll('[data-locale]').forEach(a => {
       try {
-        const target = new URL(a.getAttribute('href'), location.origin);
+        const target = new URL(a.getAttribute('href'), document.baseURI);
         target.search = location.search;
         target.hash = location.hash;
         a.setAttribute('href', target.pathname + target.search + target.hash);
@@ -457,7 +457,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     syncLocaleLinks();
     document.querySelectorAll('[data-carry-track]').forEach(link => {
       try {
-        const u = new URL(link.getAttribute('href'), location.origin);
+        const u = new URL(link.getAttribute('href'), document.baseURI);
         if (valid === 'celebrations' || valid === 'corporate') u.searchParams.set('track', valid);
         else u.searchParams.delete('track');
         link.setAttribute('href', u.pathname + u.search);
