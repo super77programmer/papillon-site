@@ -401,4 +401,314 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     const summaryEl = document.getElementById('inquiry-selected-summary');
     if (summaryEl) {
       if (selected.length === 0) {
-        summaryEl.textContent = lang === 
+        summaryEl.textContent = lang === 'ar'
+          ? 'لم تختر قطعاً محددة من الكتالوج بعد. يمكنك المتابعة أو اختيار أمثلة أدناه.'
+          : 'No catalogue pieces selected yet. You can continue as is or toggle examples below.';
+      } else {
+        const names = selected.map(id => PLATES[id] ? PLATES[id][lang] : id);
+        summaryEl.textContent = names.join(' · ');
+      }
+    }
+    renderBriefPreview();
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-plate-toggle]');
+    if (!btn) return;
+    e.preventDefault();
+    const id = btn.getAttribute('data-plate-toggle');
+    if (!id || !Object.prototype.hasOwnProperty.call(PLATES, id)) return;
+    const current = readSelections();
+    const idx = current.indexOf(id);
+    if (idx >= 0) current.splice(idx, 1);
+    else current.push(id);
+    writeSelections(current);
+    syncSelectionUI();
+    if (document.activeElement !== btn) btn.focus();
+  });
+
+  const filterControls = [...document.querySelectorAll('[data-track-filter]')];
+  const plateRows = [...document.querySelectorAll('.plate-row[data-track]')];
+  const VALID_TRACKS = ['all', 'celebrations', 'corporate'];
+
+  function normalizeTrack(raw) {
+    const val = (raw || '').toLowerCase().trim();
+    return VALID_TRACKS.includes(val) ? val : 'all';
+  }
+
+  function applyCatalogueFilter(track, historyMode) {
+    if (!filterControls.length) return;
+    const valid = normalizeTrack(track);
+    const targetSearch = '?track=' + valid;
+    if (historyMode === 'push' && location.search !== targetSearch) {
+      try { history.pushState({ track: valid }, '', targetSearch); } catch {}
+    } else if (historyMode === 'replace' && location.search !== targetSearch) {
+      try { history.replaceState({ track: valid }, '', targetSearch); } catch {}
+    }
+    filterControls.forEach(ctrl => {
+      const ctrlTrack = ctrl.getAttribute('data-track-filter');
+      if (ctrlTrack === valid) ctrl.setAttribute('aria-current', 'page');
+      else ctrl.removeAttribute('aria-current');
+    });
+    plateRows.forEach(row => {
+      const rowTrack = row.getAttribute('data-track');
+      row.hidden = !(valid === 'all' || rowTrack === valid);
+    });
+    syncLocaleLinks();
+    document.querySelectorAll('[data-carry-track]').forEach(link => {
+      try {
+        const u = new URL(link.getAttribute('href'), document.baseURI);
+        if (valid === 'celebrations' || valid === 'corporate') u.searchParams.set('track', valid);
+        else u.searchParams.delete('track');
+        link.setAttribute('href', u.pathname + u.search);
+      } catch {}
+    });
+  }
+
+  if (filterControls.length) {
+    const initialParam = new URLSearchParams(location.search).get('track');
+    applyCatalogueFilter(normalizeTrack(initialParam), 'replace');
+    filterControls.forEach(ctrl => {
+      ctrl.addEventListener('click', e => {
+        e.preventDefault();
+        applyCatalogueFilter(normalizeTrack(ctrl.getAttribute('data-track-filter')), 'push');
+      });
+    });
+    window.addEventListener('popstate', () => {
+      const poppedParam = new URLSearchParams(location.search).get('track');
+      applyCatalogueFilter(normalizeTrack(poppedParam), 'none');
+    });
+  }
+
+  const inquiryForm = document.getElementById('inquiry-form');
+
+  function readDraft() {
+    try {
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch { return {}; }
+  }
+
+  function writeDraft(data) {
+    try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch {}
+  }
+
+  function buildBriefText() {
+    if (!inquiryForm) return '';
+    const trackEl = document.getElementById('field-track');
+    const nameEl = document.getElementById('field-name');
+    const occasionEl = document.getElementById('field-occasion');
+    const contactEl = document.getElementById('field-contact');
+    const quantityEl = document.getElementById('field-quantity');
+    const dateEl = document.getElementById('field-date');
+    const notesEl = document.getElementById('field-notes');
+
+    const trackVal = trackEl ? trackEl.value : 'celebrations';
+    const trackLabelEn = trackVal === 'corporate' ? 'Corporate gifting' : (trackVal === 'both' ? 'Celebrations & Corporate' : 'Celebrations');
+    const trackLabelAr = trackVal === 'corporate' ? 'هدايا الشركات' : (trackVal === 'both' ? 'المناسبات وهدايا الشركات' : 'المناسبات');
+    const selected = readSelections();
+    const selectedLines = selected.length
+      ? selected.map(id => '- ' + (PLATES[id] ? PLATES[id][lang] : id)).join('\n')
+      : (lang === 'ar' ? '- لم يتم تحديد قطع من الكتالوج' : '- None selected from catalogue');
+
+    if (lang === 'ar') {
+      return [
+        'بابيون · ملخص استفسار (تُصنع حسب الطلب في مصر)',
+        'الحالة: لم يتم إرسال أي بيانات عبر الشبكة. هذا الملخص مُعدّ داخل متصفحك فقط.',
+        '----------------------------------------',
+        'المسار: ' + trackLabelAr,
+        'الاسم: ' + ((nameEl && nameEl.value.trim()) || '—'),
+        'المناسبة أو الشركة: ' + ((occasionEl && occasionEl.value.trim()) || '—'),
+        'التواصل (بريد أو هاتف): ' + ((contactEl && contactEl.value.trim()) || '—'),
+        'الكمية التقديرية: ' + ((quantityEl && quantityEl.value.trim()) || '—'),
+        'الموعد المطلوب: ' + ((dateEl && dateEl.value.trim()) || '—'),
+        'القطع المختارة من الكتالوج:',
+        selectedLines,
+        'التفاصيل والملاحظات: ' + ((notesEl && notesEl.value.trim()) || '—'),
+        '----------------------------------------',
+        'ملاحظة: لم يتم إرسال أي بيانات تلقائياً. انسخ هذا النص أو نزّله كملف .txt لمشاركته مع بابيون.'
+      ].join('\n');
+    }
+
+    return [
+      'PAPILLON · INQUIRY BRIEF (Made to order in Egypt)',
+      'Status: Nothing has been sent. This brief was prepared locally in your browser.',
+      '----------------------------------------',
+      'Track: ' + trackLabelEn,
+      'Name: ' + ((nameEl && nameEl.value.trim()) || '—'),
+      'Occasion or company: ' + ((occasionEl && occasionEl.value.trim()) || '—'),
+      'Contact (email or phone): ' + ((contactEl && contactEl.value.trim()) || '—'),
+      'Estimated quantity: ' + ((quantityEl && quantityEl.value.trim()) || '—'),
+      'Target date: ' + ((dateEl && dateEl.value.trim()) || '—'),
+      'Selected catalogue pieces:',
+      selectedLines,
+      'Customisation & notes: ' + ((notesEl && notesEl.value.trim()) || '—'),
+      '----------------------------------------',
+      'Note: Nothing has been sent. Copy this brief or download the .txt file to share with Papillon.'
+    ].join('\n');
+  }
+
+  function renderBriefPreview() {
+    const outputEl = document.getElementById('brief-output');
+    if (outputEl) outputEl.textContent = buildBriefText();
+  }
+
+  if (inquiryForm) {
+    const trackEl = document.getElementById('field-track');
+    const draft = readDraft();
+    const urlTrack = new URLSearchParams(location.search).get('track');
+    ['track', 'name', 'occasion', 'contact', 'quantity', 'date', 'notes'].forEach(key => {
+      const el = document.getElementById('field-' + key);
+      if (el && draft[key] && !el.value) el.value = draft[key];
+    });
+    if (trackEl) {
+      if (urlTrack === 'celebrations' || urlTrack === 'corporate') trackEl.value = urlTrack;
+      else if (!draft.track) {
+        const sel = readSelections();
+        const tracks = new Set(sel.map(id => PLATES[id] && PLATES[id].track).filter(Boolean));
+        if (tracks.size === 1) trackEl.value = [...tracks][0];
+        else if (tracks.size > 1) trackEl.value = 'both';
+      }
+    }
+
+    const requiredConfigs = [
+      { id: 'field-name', errorId: 'error-name' },
+      { id: 'field-occasion', errorId: 'error-occasion' },
+      { id: 'field-contact', errorId: 'error-contact' },
+      { id: 'field-quantity', errorId: 'error-quantity' },
+      { id: 'field-date', errorId: 'error-date' }
+    ];
+
+    function setFieldValidity(input, errorEl, isValid) {
+      if (!input || !errorEl) return;
+      if (isValid) {
+        input.removeAttribute('aria-invalid');
+        errorEl.hidden = true;
+      } else {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', errorEl.id);
+        errorEl.hidden = false;
+      }
+    }
+
+    function validateInquiryForm() {
+      let firstInvalid = null;
+      for (const cfg of requiredConfigs) {
+        const input = document.getElementById(cfg.id);
+        const errorEl = document.getElementById(cfg.errorId);
+        if (!input || !errorEl) continue;
+        const isValid = input.value.trim().length > 0;
+        setFieldValidity(input, errorEl, isValid);
+        if (!isValid && !firstInvalid) firstInvalid = input;
+      }
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function saveCurrentDraft() {
+      const data = {};
+      ['track', 'name', 'occasion', 'contact', 'quantity', 'date', 'notes'].forEach(key => {
+        const el = document.getElementById('field-' + key);
+        if (el) data[key] = el.value;
+      });
+      writeDraft(data);
+    }
+
+    inquiryForm.addEventListener('input', e => {
+      const target = e.target;
+      if (target && target.id) {
+        const cfg = requiredConfigs.find(c => c.id === target.id);
+        if (cfg && target.value.trim().length > 0) setFieldValidity(target, document.getElementById(cfg.errorId), true);
+      }
+      saveCurrentDraft();
+      renderBriefPreview();
+    });
+
+    inquiryForm.addEventListener('change', () => {
+      saveCurrentDraft();
+      renderBriefPreview();
+    });
+
+    const feedbackEl = document.getElementById('brief-feedback');
+    const reviewStep = document.getElementById('inquiry-review');
+
+    inquiryForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!validateInquiryForm()) {
+        if (feedbackEl) {
+          feedbackEl.textContent = lang === 'ar'
+            ? 'يرجى استكمال الحقول المطلوبة الموضحة أعلاه. لم يتم إرسال أي بيانات.'
+            : 'Please complete the highlighted required fields above. Nothing has been sent.';
+        }
+        return;
+      }
+      saveCurrentDraft();
+      renderBriefPreview();
+      if (reviewStep) {
+        reviewStep.hidden = false;
+        reviewStep.setAttribute('data-reviewed', 'true');
+      }
+      if (feedbackEl) {
+        feedbackEl.textContent = lang === 'ar'
+          ? 'ملخص الاستفسار جاهز للمراجعة أدناه. لم يتم إرسال أي بيانات.'
+          : 'Your inquiry brief is ready for review below. Nothing has been sent.';
+      }
+    });
+
+    const copyBtn = document.getElementById('copy-brief');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        renderBriefPreview();
+        const text = buildBriefText();
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+        }
+        if (!copied) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { copied = document.execCommand('copy'); } catch {}
+          document.body.removeChild(ta);
+        }
+        if (feedbackEl) {
+          feedbackEl.textContent = lang === 'ar'
+            ? 'تم نسخ الملخص إلى الحافظة. لم يتم إرسال أي بيانات.'
+            : 'Brief copied to clipboard. Nothing has been sent.';
+        }
+      });
+    }
+
+    const downloadBtn = document.getElementById('download-brief');
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', () => {
+        renderBriefPreview();
+        const text = buildBriefText();
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = lang === 'ar' ? 'papillon-inquiry-ar.txt' : 'papillon-inquiry-brief.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (feedbackEl) {
+          feedbackEl.textContent = lang === 'ar'
+            ? 'تم تجهيز ملف .txt للتنزيل. لم يتم إرسال أي بيانات.'
+            : 'Downloaded .txt brief. Nothing has been sent.';
+        }
+      });
+    }
+  }
+
+  syncSelectionUI();
+})();</script>
+</body></html>
