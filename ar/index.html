@@ -232,11 +232,11 @@ hero.classList.add('entrance-hold');
 if(!intro.animate){timers.push(setTimeout(settle,900));return;}
 var rtl=(root.getAttribute('dir')||'ltr')==='rtl';
 /* act one: halves assemble, one rebound, wordmark and slogan beneath */
-halfA.animate([{transform:'translateX(-60%)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:360,easing:EASE,fill:'both'});
-halfB.animate([{transform:'translateX(60%)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:360,easing:EASE,fill:'both'});
-intro.animate([{transform:'scale(1)',offset:0},{transform:'scale(1)',offset:.5758},{transform:'scale(1.06)',offset:.7576},{transform:'scale(1)',offset:1}],{duration:660,easing:'ease-in-out',fill:'both'});
-nameEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,delay:460,easing:EASE,fill:'both'});
-sloganEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,delay:540,easing:EASE,fill:'both'});
+halfA.animate([{transform:'translateX(-60%)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:300,easing:EASE,fill:'both'});
+halfB.animate([{transform:'translateX(60%)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:300,easing:EASE,fill:'both'});
+intro.animate([{transform:'scale(1)',offset:0},{transform:'scale(1)',offset:.7143},{transform:'scale(1.06)',offset:.8571},{transform:'scale(1)',offset:1}],{duration:420,easing:'ease-in-out',fill:'both'});
+nameEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:140,delay:400,easing:EASE,fill:'both'});
+sloganEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:140,delay:460,easing:EASE,fill:'both'});
 /* act two: leaves part at 690ms, the single intro lockup fades out by 790ms */
 for(var d=0;d<doors.length;d++){
   var isLeft=doors[d].getAttribute('data-side')==='left',angle=(isLeft!==rtl)?-90:90;
