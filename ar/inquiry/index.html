@@ -711,4 +711,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
   syncSelectionUI();
 })();</script>
-</body></html>
+<script>(function(){
+  if (window.__revealInit) return; window.__revealInit = true;
+  var els = [].slice.call(document.querySelectorAll('[data-reveal]'));
+  if (!els.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('motion-ready');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add('is-revealed'); io.unobserve(en.target); }
+    });
+  }, {rootMargin: '0px 0px -12% 0px'});
+  els.forEach(function(e){ io.observe(e); });
+  setTimeout(function(){ els.forEach(function(e){ e.classList.add('is-revealed'); }); }, 2500);
+})();</script></body></html>
