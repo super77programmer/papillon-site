@@ -240,29 +240,34 @@ if(!entering||reduce||!field||!layer||doors.length!==2||!intro||!halfA||!halfB){
 hero.classList.add('entrance-hold');
 if(!intro.animate){timers.push(setTimeout(settle,900));return;}
 var rtl=(root.getAttribute('dir')||'ltr')==='rtl';
-/* act one: halves assemble, one rebound, wordmark and slogan beneath */
-halfA.animate([{transform:'translateX(-60%)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:300,easing:EASE,fill:'both'});
-halfB.animate([{transform:'translateX(60%)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:300,easing:EASE,fill:'both'});
-intro.animate([{transform:'scale(1)',offset:0},{transform:'scale(1)',offset:.7143},{transform:'scale(1.06)',offset:.8571},{transform:'scale(1)',offset:1}],{duration:420,easing:'ease-in-out',fill:'both'});
-nameEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:140,delay:400,easing:EASE,fill:'both'});
-sloganEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:140,delay:460,easing:EASE,fill:'both'});
-/* act two: leaves part at 690ms, the single intro lockup fades out by 790ms */
+var P3O='cubic-bezier(.165,.84,.44,1)',P2O='cubic-bezier(.215,.61,.355,1)',P3IO='cubic-bezier(.77,0,.175,1)';
+/* 0-420: the halves assemble into the centred ivory mark and settle with one small rebound */
+halfA.animate([{transform:'translateX(-60%)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:420,easing:P3O,fill:'both'});
+halfB.animate([{transform:'translateX(60%)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:420,easing:P3O,fill:'both'});
+intro.animate([{transform:'scale(1)',offset:0},{transform:'scale(1)',offset:.7},{transform:'scale(1.06)',offset:.86},{transform:'scale(1)',offset:1}],{duration:420,easing:'ease-in-out',fill:'both'});
+/* 340-740: the wordmark writes on, then the slogan */
+nameEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,delay:340,easing:P2O,fill:'both'});
+sloganEl.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,delay:460,easing:P2O,fill:'both'});
+/* 740-1100: the complete lockup holds still. 1100-1700 is the unthread beat and is a MARKED STATIC STUB:
+   the butterfly-to-ribbon atlas does not exist yet, so the mark simply leaves on the fade below and the
+   stage stays empty until the doors part. Replace only the contents of .hero__stage-mark for this beat. */
+intro.animate([{opacity:1},{opacity:0}],{duration:240,delay:1220,easing:P2O,fill:'both'});
+/* 1700-2100: the leaves part underneath, power3.inOut */
 for(var d=0;d<doors.length;d++){
   var isLeft=doors[d].getAttribute('data-side')==='left',angle=(isLeft!==rtl)?-90:90;
   doors[d].style.transformOrigin=(isLeft!==rtl?'0%':'100%')+' 50%';
   doors[d].style.transformStyle='preserve-3d';doors[d].style.backfaceVisibility='hidden';
-  doors[d].animate([{transform:'perspective(2400px) rotateY(0deg)'},{transform:'perspective(2400px) rotateY('+angle+'deg)'}],{duration:900,delay:690,easing:EASE,fill:'both'});
+  doors[d].animate([{transform:'perspective(2400px) rotateY(0deg)'},{transform:'perspective(2400px) rotateY('+angle+'deg)'}],{duration:400,delay:1700,easing:P3IO,fill:'both'});
 }
-intro.animate([{opacity:1},{opacity:0}],{duration:100,delay:690,easing:'linear',fill:'both'});
-/* the hero's own field tween, unchanged */
+/* the hero's own field settle runs once, from the reveal */
 field.style.transformOrigin='48% 42%';
-field.animate([{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:1100,easing:EASE,fill:'both'});
-/* act three: 875ms, intro removed and the copy revealed in the same frame */
+field.animate([{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:1100,delay:2100,easing:EASE,fill:'both'});
+/* 2100: the stage is removed and the copy shows at full opacity in the same frame; links are usable here */
 timers.push(setTimeout(function(){
   intro.style.display='none';
   hero.classList.remove('entrance-hold');root.classList.remove('entrance-hold-root');
-},875));
-timers.push(setTimeout(settle,2400));
+},2100));
+timers.push(setTimeout(settle,3300));
 window.addEventListener('pointerdown',settle,{passive:true});
 window.addEventListener('keydown',settle);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')settle();});
