@@ -300,7 +300,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     X.drawImage(PHOTO,0,0,250,320);
     X.drawImage(DISC, CX-RX, CY-RY, RX*2, RY*2);
     var n=(nIn.value||'').trim(), d=(dIn.value||'').trim();
-    if(!n){ n='بابيون'; d=''; }
+    var dflt=false;
+    if(!n){ n='بابيون'; d=''; dflt=true; }
     var ar=arabic.test(n);
     X.textAlign='center'; X.fillStyle='#3B2B05'; X.filter='blur(0.25px)';
     var a=n,b='';
@@ -309,7 +310,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     if(ar){
       X.font='italic 400 14.5px Amiri, serif';
       if(b){ X.fillText(a,CX,CY-8); X.fillText(b,CX,CY+13); }
-      else { X.font='italic 400 18px Amiri, serif'; X.fillText(a,CX,CY+2); }
+      else { X.font='italic '+(dflt?700:400)+' '+(dflt?31:14.5)+'px Amiri, serif'; X.fillText(a,CX,CY+2); }
     } else if(b){
       X.font='400 19.5px SealScript, "Bodoni Moda", serif';
       X.fillText(a,CX,CY-9); X.fillText(b,CX,CY+12);
