@@ -320,6 +320,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     X.filter='none';
     X.font='500 8px "IBM Plex Sans", sans-serif'; X.letterSpacing='1.5px';
     X.fillText(d,CX,CY+25); X.letterSpacing='0px';
+    try{ C.setAttribute('aria-label', (ar? 'الخاتم الذهبي مطبوع عليه ' : 'Gold seal printed with ') + n + (d? (ar? ' بتاريخ ' : ' dated ') + d : '')); }catch(e){}
   }
   nIn.addEventListener('input',draw); dIn.addEventListener('input',draw);
   var dl=document.getElementById('seal-download');
