@@ -300,6 +300,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     X.drawImage(PHOTO,0,0,250,320);
     X.drawImage(DISC, CX-RX, CY-RY, RX*2, RY*2);
     var n=(nIn.value||'').trim(), d=(dIn.value||'').trim();
+    if(!n){ n='بابيون'; d=''; }
     var ar=arabic.test(n);
     X.textAlign='center'; X.fillStyle='#3B2B05'; X.filter='blur(0.25px)';
     var a=n,b='';
