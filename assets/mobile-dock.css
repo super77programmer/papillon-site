@@ -1,0 +1,116 @@
+.pap-dock,.pap-dock-clearance {display:none}
+@media (max-width:760px) {
+ html:has(.pap-dock) {
+  --dock-safe:env(safe-area-inset-bottom,0px);
+  --dock-height:62px;
+  --dock-gap:15px;
+  --dock-clearance:calc(var(--dock-height) + var(--dock-gap) + var(--dock-safe));
+  scroll-padding-block-end:calc(var(--dock-clearance) + 12px);
+ }
+ html:has(body > .carry:not([hidden]) ~ .pap-dock) {
+  scroll-padding-block-end:calc(var(--dock-clearance) + 94px);
+ }
+ body:has(> .pap-dock) {padding-block-end:0!important}
+ .pap-dock-clearance {
+  display:block;
+  block-size:var(--dock-clearance);
+  background:transparent;
+ }
+ body:has(.house-foot) .pap-dock-clearance {background:var(--night,#210810)}
+ body:has(> .carry:not([hidden])) .pap-dock-clearance {block-size:calc(var(--dock-clearance) + 94px)}
+ .pap-dock {
+  --dock-ink:#3a0b14;
+  --dock-paper:#f3ebdc;
+  --dock-gold:var(--thread,#cfa46b);
+  position:fixed;
+  inset-inline:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  inset-block-end:calc(var(--dock-gap) + var(--dock-safe));
+  z-index:32;
+  box-sizing:border-box;
+  block-size:var(--dock-height);
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:2px;
+  padding:4px;
+  border:1px solid color-mix(in srgb,var(--dock-gold) 34%,transparent);
+  border-radius:999px;
+  background:var(--dock-ink);
+  color:var(--dock-paper);
+  font-family:var(--h-sans,FoldPlex,"IBM Plex Sans",system-ui,sans-serif);
+ }
+ :lang(ar) .pap-dock {font-family:var(--h-sans,FoldArabic,"IBM Plex Sans Arabic",Tahoma,sans-serif)}
+ @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+  .pap-dock {
+   background:color-mix(in srgb,var(--dock-ink) 91%,transparent);
+   backdrop-filter:blur(14px);
+   -webkit-backdrop-filter:blur(14px);
+  }
+ }
+ .pap-dock .pap-dock__item {
+  box-sizing:border-box;
+  display:grid;
+  place-content:center;
+  justify-items:center;
+  gap:2px;
+  min-inline-size:0;
+  min-block-size:44px;
+  border-radius:999px;
+  padding:0 2px;
+  font-family:inherit;
+  font-size:13px;
+  line-height:1.15;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  text-decoration:none;
+  color:inherit;
+  border:0;
+  background:transparent;
+  text-align:center;
+  white-space:nowrap;
+  touch-action:manipulation;
+ }
+ .pap-dock__icon {
+  display:block;
+  inline-size:24px;
+  block-size:24px;
+  background:currentColor;
+  color:var(--dock-gold);
+  mask:var(--dock-icon) center/contain no-repeat;
+ }
+ .pap-dock__icon--home {--dock-icon:url('/assets/dock-home.svg')}
+ .pap-dock__icon--catalogue {--dock-icon:url('/assets/dock-catalogue.svg')}
+ .pap-dock__icon--quote {--dock-icon:url('/assets/dock-quote.svg')}
+ .pap-dock__icon--language {--dock-icon:url('/assets/dock-language.svg')}
+ .pap-dock .pap-dock__item[aria-current="page"] {color:var(--dock-ink);background:var(--dock-paper)}
+ .pap-dock__item[aria-current="page"] .pap-dock__icon {color:inherit}
+ .pap-dock .pap-dock__locale {color:var(--dock-gold)}
+ .pap-dock .pap-dock__item:focus-visible {outline:2px solid var(--dock-gold)!important;outline-offset:-3px!important}
+ .pap-dock .pap-dock__item:active:not([aria-current="page"]) {background:color-mix(in srgb,var(--dock-paper) 16%,transparent)}
+ @media (hover:hover) and (pointer:fine) {
+  .pap-dock .pap-dock__item:hover:not([aria-current="page"]) {background:color-mix(in srgb,var(--dock-paper) 12%,transparent)}
+ }
+ /* Site overlays keep their own controls and focus order. */
+ body:has(dialog[open], .header details[open]) > .pap-dock {display:none}
+ body:has(> .pap-dock) > .carry:not([hidden]) {
+  inset-block-end:calc(var(--dock-clearance) + 8px)!important;
+  padding-block-end:0;
+ }
+ body:has(> .pap-dock) #main :is(.step-tools, #designer .studio-submit) {inset-block-end:calc(var(--dock-clearance) + 8px)!important}
+ body:has(> .pap-dock) .fold .edition-mark {inset-block-end:calc(var(--dock-clearance) + 12px)}
+ @media (pointer:coarse) {
+  body:has(input:not([type=checkbox],[type=radio],[type=button],[type=submit],[type=range],[type=color],[type=file]):focus, textarea:focus, [contenteditable=true]:focus) > .pap-dock {display:none}
+ }
+ @media (max-width:359px) {
+  .pap-dock .pap-dock__item {font-size:12px}
+ }
+}
+/* Keep both Home hero actions above the dock at phone width without
+   resizing the case or changing its art, animation or button targets. */
+@media (max-width:480px) {
+ body:has(> .pap-dock) #main #vitrine {align-content:start}
+ body:has(> .pap-dock) #main #vitrine .vitrine-copy {padding-block-start:8px}
+ body:has(> .pap-dock) #main #vitrine .vitrine-credit {margin-block-end:8px}
+ body:has(> .pap-dock) #main #vitrine .lead.hero__motion {margin-block-start:10px!important}
+ body:has(> .pap-dock) #main #vitrine .hero__links {margin-block-start:12px!important}
+}

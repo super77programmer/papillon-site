@@ -1,0 +1,26 @@
+/* Finish studies, scoped to Atelier; the selected-work spread stays unchanged. */
+#main[data-editorial-route="atelier"] .material-plates {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:24px;
+  margin-block-start:32px;
+}
+#main[data-editorial-route="atelier"] .material-plate {margin:0;min-inline-size:0}
+#main[data-editorial-route="atelier"] .material-plate img {
+  display:block;
+  inline-size:100%;
+  aspect-ratio:5/4;
+  object-fit:cover;
+}
+#main[data-editorial-route="atelier"] .material-plate--atelier img {object-position:50% 56%}
+#main[data-editorial-route="atelier"] .material-plate--ramadan img {object-position:50% 85%}
+#main[data-editorial-route="atelier"] .material-plate figcaption {
+  margin-block-start:12px;
+  padding-block-start:8px;
+  border-block-start:1px solid var(--pap-line);
+  font:500 13px/1.5 var(--h-sans);
+  color:var(--pap-copy);
+}
+@media(max-width:600px){
+  #main[data-editorial-route="atelier"] .material-plates {grid-template-columns:minmax(0,1fr);gap:24px;margin-block-start:24px}
+}

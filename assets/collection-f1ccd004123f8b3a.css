@@ -14,7 +14,6 @@
 .pair20 img,.wide20 img,.cups20 img{display:block;width:100%;height:100%;object-fit:cover}
 .pair20 figure>div{aspect-ratio:1.45}
 .pair20 figcaption,.wide20 figcaption,.cups20 figcaption{margin-top:12px;color:var(--pap-muted)}
-.stamp20 img{transform:scale(1.95);transform-origin:68% 74%}
 .routes20{margin-top:30px}
 .routes20 a{font:400 clamp(22px,2vw,34px)/1.35 var(--display);border-top:1px solid #bba69c;min-height:48px;padding-top:15px;color:var(--pap-burgundy)}
 .seam20{display:flex;gap:32px;align-items:center;justify-content:space-between;margin-block:30px;border-top:1px solid #d5c2b6;padding-top:28px}

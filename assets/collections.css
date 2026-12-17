@@ -189,10 +189,10 @@
   object-fit:contain!important;
  }
  #main .tray20 .celebration-details figure > div {
-  aspect-ratio:4/3!important; transform:none!important;
+  aspect-ratio:4/3!important;
  }
  #main .tray20 .celebration-details figure img {
-  transform:none!important; object-position:center!important;
+  object-position:center!important;
  }
 }
 
@@ -205,4 +205,53 @@
 
 @layer atelier {
  #main #sequence .plate-row--text .plate__caption {padding:24px!important;background:var(--linen)}
+}
+
+/* Corporate cover and cloth: a fixed diptych, not two independent reveals. */
+body #main[data-editorial-route=corporate] .details20[data-cover-study] {--cover-study-gap:24px;scroll-margin-block-start:90px}
+body #main[data-editorial-route=corporate] .details20[data-cover-study] :is(.pair20,.routes20) {
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cover-study-gap);align-items:start
+}
+body #main[data-editorial-route=corporate] .details20[data-cover-study] figure {margin:0;min-inline-size:0}
+body #main[data-editorial-route=corporate] .details20[data-cover-study] figure > div {position:relative;aspect-ratio:5/4!important}
+body #main[data-editorial-route=corporate] .details20[data-cover-study] figure img {position:absolute;inset:0;max-inline-size:none;margin:0;transform-origin:center}
+body #main[data-editorial-route=corporate] .details20[data-cover-study] figcaption {position:static;padding:0;overflow:visible}
+body #main[data-editorial-route=corporate] .details20[data-cover-study] figcaption::before {content:none}
+body #main[data-editorial-route=corporate] .details20[data-cover-study] > .focus-rail {
+ justify-content:center;margin:0 0 16px;gap:8px
+}
+body #main[data-editorial-route=corporate] .details20[data-cover-study] > .focus-rail button {
+ border:1px solid var(--pap-line);border-radius:999px;padding:0 16px;
+ color:var(--wine);background:transparent;cursor:pointer
+}
+body #main[data-editorial-route=corporate] .details20[data-cover-study] > .focus-rail button[aria-pressed=true] {
+ background:var(--wine);border-color:var(--wine);color:var(--shell)
+}
+body #main[data-editorial-route=corporate] .details20[data-cover-study] > .routes20 {margin-block-start:24px}
+body #main[data-editorial-route=corporate] .details20[data-cover-study] .routes20 a {align-items:flex-start!important}
+@media(max-width:760px){
+ body #main[data-editorial-route=corporate] .details20[data-cover-study] {--cover-study-gap:12px}
+ body #main[data-editorial-route=corporate] .details20[data-cover-study] > .focus-rail button {padding-inline:10px}
+ body #main[data-editorial-route=corporate] .details20[data-cover-study] .routes20 a {
+  font:500 var(--label)/1.45 var(--h-sans)!important;padding-block:10px
+ }
+}
+
+/* Two tray views: each control stays with its own photo and caption. */
+body #main[data-editorial-route=celebrations] #tray-details {scroll-margin-block-start:90px}
+body #main #tray-details .celebration-details {align-items:start;gap:24px}
+body #main #tray-details .tray-panel {min-width:0}
+body #main #tray-details :is(.tray-switch,.tray-action):empty {display:none}
+body #main #tray-details .focus-rail {margin:0 0 12px;gap:8px}
+body #main #tray-details .focus-rail button {
+ border:1px solid var(--pap-line);border-radius:999px;padding:0 12px;color:var(--wine);background:transparent;cursor:pointer
+}
+body #main #tray-details .focus-rail button[aria-pressed=true] {background:var(--wine);border-color:var(--wine);color:var(--shell)}
+body #main #tray-details figcaption {padding:0;text-wrap:pretty}
+body #main #tray-details figcaption::before {content:none}
+body #main #tray-details .tray-action {margin-top:12px}
+body #main #tray-details .silver-enter {margin:0}
+@media(max-width:760px){
+ body #main #tray-details .celebration-details {row-gap:32px}
+ body #main #tray-details .focus-rail button {padding-inline:10px}
 }

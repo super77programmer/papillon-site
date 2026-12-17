@@ -260,6 +260,15 @@ body #main[data-editorial-route=corporate] .recipient-proof-mount > img {
  body #main[data-editorial-route=corporate] .recipient-proof-mount {aspect-ratio:1.3}
 }
 
+/* The Celebrations hero only; leave the full-measure Weddings plate alone. */
+@layer atelier {
+ @media (min-width:1200px) {
+  body[data-page=celebrations] #main .shared-collection-hero .page-hero__plate img {
+   max-inline-size:600px!important;
+  }
+ }
+}
+
 /* Papillon — shared measure, scale and resting states. */
 :root {
  --h-paper:var(--pap-field,#f6eee2);--h-wine:var(--pap-burgundy,#761d37);--h-dark:#30101c;

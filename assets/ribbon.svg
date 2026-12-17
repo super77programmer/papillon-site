@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="silk" x1="0" y1=".65" x2="1" y2=".32">
+   <stop stop-color="#1e0309"/><stop offset=".06" stop-color="#651526"/><stop offset=".108" stop-color="#9e3644"/>
+   <stop offset=".155" stop-color="#5e0e20"/><stop offset=".26" stop-color="#220510"/><stop offset=".39" stop-color="#681628"/>
+   <stop offset=".435" stop-color="#a53849"/><stop offset=".48" stop-color="#560f22"/><stop offset=".53" stop-color="#28050c"/>
+   <stop offset=".72" stop-color="#681124"/><stop offset=".85" stop-color="#340713"/><stop offset=".955" stop-color="#9c3340"/><stop offset="1" stop-color="#410914"/>
+  </linearGradient>
+  <linearGradient id="glint">
+   <stop stop-color="#b27848"/><stop offset=".15" stop-color="#ffdd9c"/><stop offset=".28" stop-color="#713b2a"/>
+   <stop offset=".44" stop-color="#edbb85"/><stop offset=".65" stop-color="#411619"/><stop offset=".91" stop-color="#e3b178"/><stop offset="1" stop-color="#955e3a"/>
+  </linearGradient>
+  <linearGradient id="turn" x2=".72" y2=".7">
+    <stop stop-color="#420519"/><stop offset=".54" stop-color="#1f000b"/><stop offset=".77" stop-color="#85162e"/><stop offset=".91" stop-color="#d0525c"/><stop offset="1" stop-color="#670c1d"/>
+  </linearGradient>
+  <pattern id="weave" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V2" stroke="#ffa5a1" opacity=".12"/></pattern>
+  <path id="length" d="M-40 105C215 16 328 365 580 236C653 199 670 138 747 126C811 116 869 215 975 238C1194 286 1502 270 1650 55L1640 143C1525 270 1223 337 974 259C859 223 799 182 756 187C665 198 636 301 504 308C269 321 173 113 -36 192Z"/>
+ </defs>
+ <path fill="url(#turn)" d="M581 236C690 196 685 84 767 127C852 175 815 373 965 428L750 428C701 346 727 172 581 236Z"/>
+ <use href="#length" fill="url(#silk)"/><use href="#length" fill="url(#weave)"/>
+ <path fill="none" stroke="url(#glint)" stroke-width="1.6" d="M-40 109C215 20 328 369 580 240C653 203 670 142 747 130C811 120 869 219 975 241C1194 289 1502 274 1650 59M1640 139C1525 266 1223 333 974 256C859 220 799 178 756 183C665 194 636 297 504 304C269 317 173 109 -36 188"/>
+</svg>

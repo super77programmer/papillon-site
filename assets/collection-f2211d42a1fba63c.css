@@ -152,7 +152,17 @@ body #main .orders-help #guest-tracking form {align-items:flex-start}
 #main[data-editorial-route=celebrations] #chapters .chapter-list .chapter-row.grid {
  grid-template-columns:minmax(0,1fr);align-content:start;
 }
-#chapters .christening-detail {margin:24px 0 0;max-inline-size:420px}
+#main[data-editorial-route=celebrations] #chapters .occasion-photo-band {
+ margin-block-start:24px;padding-block-start:24px;border-block-start:1px solid var(--pap-line);
+}
+/* Keep the heading, three cards and full-width plate on the same measure.
+   At its widest the plate stays inside the existing 1200px original. */
+#main[data-editorial-route=celebrations] #chapters > :is(.wrap,.unified-band-intro) {max-inline-size:1200px}
+#chapters .christening-detail {margin:0;inline-size:100%}
+@media(min-width:761px){
+ #chapters .christening-detail > div {aspect-ratio:5/2;overflow:hidden}
+ #chapters .christening-detail > div > img {height:100%;object-fit:cover;object-position:50% 50%}
+}
 #chapters .christening-detail img {display:block;width:100%;height:auto}
 #chapters .christening-detail figcaption {margin-top:12px;color:var(--pap-secondary)}
 @media(max-width:760px){

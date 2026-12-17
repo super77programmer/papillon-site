@@ -242,17 +242,6 @@
           g.to(state,{opacity:0,ease:'none',scrollTrigger:{trigger:lid.parentElement,start:'top 86%',end:'center 56%',scrub:true},onUpdate:()=>{if(!lid.dataset.manual)lid.style.transform='translateY('+((state.opacity-1)*105)+'%)'}})
         }
       }
-      // Two different planes, never pin, mask or hide shopping controls.
-      const small=matchMedia('(max-width:760px)').matches
-      const sign=ar?-1:1
-      for(const [i,frame] of [...document.querySelectorAll('.celebration-details figure>div,.details20 .pair20 figure>div')].entries()){
-        const side=(i%2?-1:1)*sign
-        const spread=g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:frame.parentElement,start:'top 98%',end:'center 48%',scrub:true}})
-        spread.fromTo(frame,{y:small?18:i%2?42:24,rotationY:side*(small?4:8),rotationZ:side*1.15,transformPerspective:1000,transformOrigin:side>0?'left center':'right center'},
-          {y:0,rotationY:0,rotationZ:0,duration:1},0)
-        const image=frame.querySelector('img')
-        if(plates&&i>0&&image&&!frame.classList.contains("photo-inspection"))spread.fromTo(image,{scale:1.09},{scale:1,duration:1},0)
-      }
       if(hero){
         const doors=[...document.querySelectorAll('#doors .ed-cap')].map(cap=>cap.closest('a'))
         for(const [i,door] of doors.entries()){
@@ -560,7 +549,8 @@ function foldFlight(field,control,reduce,onFinish){
 // illustrative study reuses the same geometry and colour keys as the Studio.
 ;(()=>{
  const ribbon=document.querySelector('.tray20 .celebration-details')
- if(!ribbon||navigator.connection?.saveData||!window.IntersectionObserver)return
+ const action=ribbon?.querySelector('.tray-panel--whole .tray-action')
+ if(!action||navigator.connection?.saveData||!window.IntersectionObserver)return
  const rtl=document.documentElement.lang==='ar',t=(a,b)=>rtl?b:a,sign=rtl?-1:1
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
  const note=document.createElement('div')
@@ -647,7 +637,8 @@ function foldFlight(field,control,reduce,onFinish){
  }
  const tryTray=document.createElement('button')
  tryTray.className='enter-model silver-enter';tryTray.type='button';tryTray.textContent=t('Explore the tray in 3D','شاهد الصينية في ٣ أبعاد')
- ribbon.after(tryTray)
+ tryTray.setAttribute('aria-describedby','tray-whole-caption')
+ action.append(tryTray)
  tryTray.onclick=async()=>{
    tryTray.disabled=true
    tryTray.textContent=t('Preparing 3D…','جارٍ تجهيز المجسّم…')
