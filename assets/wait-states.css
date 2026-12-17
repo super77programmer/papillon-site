@@ -1,0 +1,12 @@
+.papillon-skeleton { margin-block:.5rem; display:grid; gap:.45rem; max-inline-size:21rem; }
+.papillon-skeleton span { display:block; min-block-size:.65rem; border-radius:2px; background:currentColor; opacity:.13; }
+.papillon-skeleton span:last-child { max-inline-size:64%; }
+.pending-send { padding:.75rem 1rem; margin-block:0 .65rem; background:var(--pap-oat); border-inline-start:2px solid var(--pap-burgundy); }
+.pending-send[hidden] { display:none; }
+.pending-send button { min-block-size:44px; }
+#inquiry-section .draft-tools button[hidden] { display:none; }
+.guest-skeleton { display:grid; gap:10px; margin-block:1rem; }
+.guest-skeleton[hidden] { display:none; }
+.guest-skeleton-row { display:grid; gap:8px; padding:14px 16px; border:1px solid var(--pap-line); background:var(--pap-ivory); }
+.guest-skeleton-row span { block-size:.78rem; inline-size:min(42%,16rem); background:var(--pap-line); }
+.guest-skeleton-row span+span { inline-size:min(26%,10rem); }

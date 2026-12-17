@@ -1,0 +1,59 @@
+.proposal-list { display:grid; gap:1rem; margin-block:1rem }
+.proposal-card { min-inline-size:0; border:1px solid var(--pap-line); padding:clamp(1rem,3vw,1.75rem); background:var(--pap-field); color:#301521 }
+.proposal-card > :first-child { margin-block-start:0 }
+.proposal-card :is(h3,h4,p,ul) { margin-block:.45rem; overflow-wrap:anywhere }
+.proposal-card h3 { }
+.proposal-card p.proposal-terms { white-space:pre-wrap }
+.proposal-card button { min-block-size:44px; margin-block:.5rem; padding:.55rem .95rem; border:1px solid var(--pap-burgundy); background:var(--pap-burgundy); color:var(--pap-hover-white); font:inherit; cursor:pointer }
+.proposal-card button:disabled { opacity:.6; cursor:wait }
+.proposal-card button:focus-visible { outline:2px solid var(--pap-burgundy); outline-offset:3px }
+.proposal-card [role=status]:empty { display:none }
+.tracking-recovery:not(:empty) { display:grid; justify-items:start; gap:.25rem; margin-block:.5rem 1rem; }
+.tracking-recovery a { display:inline-flex; align-items:center; min-height:44px; text-underline-offset:4px; }
+.tracking-recovery p { margin:0; }
+
+/* Extend the existing surfaces into device insets without changing normal viewports. */
+:root { --pap-safe-top:env(safe-area-inset-top,0px); --pap-safe-bottom:env(safe-area-inset-bottom,0px); }
+.header:not(.home-glass) { padding-block-start:var(--pap-safe-top); }
+body:has(.header) { padding-block-end:var(--pap-safe-bottom); }
+html:has(.header.interior) { scroll-padding-top:calc(80px + var(--pap-safe-top)); }
+body:has(#quote-find) {
+ padding-block-start:calc(clamp(1rem,4vw,4rem) + var(--pap-safe-top));
+ padding-block-end:calc(clamp(1rem,4vw,4rem) + var(--pap-safe-bottom));
+}
+/* The glass pane has its own offset; the safe area is additional, not a replacement. */
+.header.home-glass { padding-block-start:calc(12px + var(--pap-safe-top)); }
+@media (max-width:1199px) {
+ .header.home-glass { padding-block-start:calc(8px + var(--pap-safe-top)); }
+}
+
+/* Quote CTA priority belongs to the content, not to a competing button in the masthead. */
+body .header .header__row .header__inquiry.ui {
+ display:inline-flex; align-items:center; justify-content:center; min-block-size:44px;
+ border:1px solid var(--pap-burgundy)!important; background:transparent!important; color:var(--pap-burgundy)!important;
+ border-radius:4px; text-decoration:none;
+}
+body .header.home-glass .header__row .header__inquiry.ui {
+ border-color:#f5ede1b8!important; color:var(--pap-ivory)!important;
+}
+body .header .header__row .header__inquiry.ui:hover { background:var(--pap-oat)!important; color:var(--pap-burgundy)!important; }
+#main :is(.page-hero__actions,.ed-actions) .ui.primary,#main .hero .hero__links a.ui:first-child {
+ background:var(--pap-burgundy); color:var(--pap-ivory); border:1px solid var(--pap-burgundy); border-radius:4px;
+}
+#main .hero .hero__links a.ui:first-child { border-color:#f5ede1b8; }
+#main :is(.page-hero__actions,.ed-actions) .ui.primary:hover,#main .hero .hero__links a.ui:first-child:hover { background:var(--pap-burgundy); color:var(--pap-ivory); }
+#main :is(.page-hero__actions,.ed-actions) .ui:not(.primary) {
+ background:transparent; color:var(--pap-burgundy); border:1px solid currentColor; border-radius:4px;
+}
+#main .dark :is(.page-hero__actions,.ed-actions) .ui:not(.primary),#main .hero .hero__links a.ui:nth-child(2) {
+ background:transparent; color:var(--pap-ivory); border:1px solid #f5ede1b8; border-radius:4px;
+}
+#main .hero .hero__links a.ui:nth-child(2):hover { background:var(--pap-ivory); color:var(--pap-oxblood); }
+#main #gallery .collection .piece .details-copy :is(.plate__toggle,.include-set):not([aria-pressed=true]) {
+ background:transparent; color:var(--pap-burgundy);
+}
+#main #gallery .collection .piece .details-copy :is(.plate__toggle,.include-set):not([aria-pressed=true]):hover { background:var(--pap-oat); }
+#main :is(.page-hero__actions,.ed-actions) a:not(.ui) { text-underline-offset:.22em; }
+body .header .header__inquiry:focus-visible,#main :is(.page-hero__actions,.ed-actions,.hero__links) a:focus-visible {
+ outline:2px solid currentColor; outline-offset:3px;
+}

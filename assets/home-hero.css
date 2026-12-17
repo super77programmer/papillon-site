@@ -1,0 +1,228 @@
+/* Vitrine. A single continuous surface from the masthead to the edge of the case. */
+html .hero__entrance .hero__welcome {color:#ebc993}
+html .hero__entrance .hero__door[data-side=left] {background:linear-gradient(105deg,#16070c,#45111b 68%,#300910)}
+html .hero__entrance .hero__door[data-side=right] {background:linear-gradient(75deg,#300910,#45111b 32%,#16070c)}
+html .hero__entrance .hero__intro-name {font-family:var(--h-serif,var(--display));color:#fff2de}
+html:lang(en) .hero__entrance .hero__intro-name {letter-spacing:-.035em}
+html .hero__entrance .hero__intro-mark {color:#e7bf7e}
+html .hero__entrance .hero__intro-mark :is(.tied-mark,.thread img) {max-width:none!important}
+html .hero__entrance .hero__intro-mark .thread img {height:600%!important;width:600%!important}
+html.entrance-pending #main #vitrine .vitrine-copy{opacity:0}
+body .header.pap-nav.home-glass{
+ position:absolute!important;inset:0 0 auto!important;z-index:22;margin:0!important;padding:env(safe-area-inset-top,0px) 0 0!important;background:transparent!important;border:0!important;
+}
+body .header.pap-nav.home-glass .header__row{
+ width:min(89%,1490px)!important;min-height:76px!important;max-width:none;padding:0!important;
+ border:0!important;border-bottom:1px solid #f8d9a52e!important;border-radius:0!important;box-shadow:none!important;
+ background:rgb(17 5 8/.22)!important;margin:auto!important;backdrop-filter:blur(10px) saturate(112%);
+}
+body .header.pap-nav.home-glass .header__row:has(details[open]){background:#1b080e!important}
+body .header.pap-nav.home-glass .header__row .header__inquiry{border:1px solid #f8d9a577!important;background:transparent!important;color:#faefdd!important;border-radius:40px!important}
+body .header.pap-nav.home-glass .header__row .header__inquiry:hover{background:#f4e8d6!important;color:#250e17!important}
+#main #vitrine{
+ --cream:#f8ecda;--gold:#deb87e;--night:#0e0407;--pool:76%;
+ display:grid!important;grid-template-columns:minmax(0,1fr);align-content:center;
+ inline-size:100%;margin:0!important;min-block-size:100vh;min-block-size:min(100svh,1160px)!important;
+ padding:calc(78px + env(safe-area-inset-top,0px)) 0 26px!important;overflow:clip;
+ isolation:isolate;text-align:start!important;background:var(--night)!important;color:var(--cream);
+}
+#main #vitrine:dir(rtl){--pool:24%}
+#main #vitrine .hero__field{
+ inset:0!important;background:radial-gradient(ellipse 63% 72% at var(--pool) 62%,#350911 0%,#200609 42%,transparent 87%),
+ linear-gradient(150deg,#130508 1%,#130308 55%,#24080e);animation:none
+}
+#main #vitrine .hero__field:after,#main #vitrine .hero__field:before,#main #vitrine:after,#main #vitrine:before{content:none!important}
+#main #vitrine .vitrine-layout{
+ width:min(89%,1490px);margin-inline:auto;display:grid;align-items:center;
+ grid-template-columns:minmax(0,47fr) minmax(0,53fr);
+}
+#main #vitrine .vitrine-copy{position:relative;z-index:1;min-width:0;padding-block:28px}
+#main #vitrine .vitrine-credit,#main #doors .folio-top>span{
+ display:flex;align-items:center;gap:14px;font:500 .75rem/1.5 var(--h-sans);text-transform:uppercase;letter-spacing:.18em;color:var(--gold);margin:0 0 clamp(20px,3vh,36px)
+}
+#main #vitrine .vitrine-credit i{width:34px;height:1px;background:currentColor;opacity:.76}
+#main #vitrine #opening{
+ display:block!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important;text-align:start!important;
+ font:400 clamp(3rem,5.05vw,5.8rem)/1.09 var(--h-serif)!important;letter-spacing:-.046em!important;
+ color:var(--cream)!important;text-wrap:balance;overflow:visible
+}
+#main #vitrine #opening span{display:block;white-space:normal!important;color:inherit!important;text-wrap:balance}
+#main #vitrine:lang(en) #opening span+span{font-style:italic}
+#main #vitrine:lang(ar) #opening{font-size:clamp(3.6rem,6.4vw,7rem)!important;letter-spacing:normal!important;line-height:1.25!important}
+#main #vitrine .lead.hero__motion{
+ display:block!important;margin:clamp(19px,3vh,32px) 0 0!important;padding:0!important;text-align:start!important;max-inline-size:40ch!important;
+ font:400 clamp(1rem,1.28vw,1.25rem)/1.6 var(--h-sans)!important;color:#e2d2c4!important;text-wrap:pretty
+}
+#main #vitrine .hero__links{
+ display:flex!important;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:6px clamp(16px,1.8vw,32px);
+ width:auto;margin:clamp(23px,4vh,42px) 0 0!important;padding:0!important;border:none
+}
+#main #vitrine .hero__links>a{
+ font:500 .975rem/1.4 var(--h-sans)!important;letter-spacing:normal!important;text-transform:none!important;
+ min-height:50px!important;min-width:0;width:auto!important;flex:0 1 auto!important;
+ border:0!important;display:inline-flex!important;align-items:center;justify-content:center;
+ text-align:center;text-decoration:none!important;margin:0!important;gap:8px;white-space:normal
+}
+#main #vitrine .hero__links>a.ui{background:var(--cream)!important;color:#2c0b14!important;padding:12px 23px!important;border-radius:48px!important;box-shadow:none!important}
+#main #vitrine .hero__links>a.ui:is(:hover,:focus-visible){background:#efd09d!important}
+#main #vitrine .hero__links>a.home-occasion-link{padding:0!important;color:var(--cream)!important;background:none!important}
+#main #vitrine .hero__links>a.home-occasion-link:is(:hover,:focus-visible){color:var(--gold)!important}
+#main #vitrine .hero__links .diagonal{font-size:1.2em;color:var(--gold)}
+#main #vitrine:dir(rtl) .diagonal{transform:scaleX(-1)}
+#main #vitrine .short-label{display:none}
+#main #vitrine :focus-visible{outline:2px solid var(--cream)!important;outline-offset:5px!important}
+#main #vitrine .showcase{justify-self:center;position:relative;width:min(112%,74vh,860px);width:min(112%,77svh,860px);margin:0;padding:0;min-width:0}
+#main #vitrine .case-frame{
+ position:relative;display:grid;width:100%;aspect-ratio:1;touch-action:pan-y pinch-zoom;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent),linear-gradient(0deg,transparent,#000 10% 96%,transparent);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent),linear-gradient(0deg,transparent,#000 10% 96%,transparent);
+ mask-composite:intersect
+}
+#main #vitrine .case-frame :is(img,canvas){grid-area:1/1;align-self:center;display:block;width:100%!important;height:100%!important;max-width:100%;aspect-ratio:1;object-fit:contain;pointer-events:none}
+#main #vitrine .showcase [hidden]{display:none!important}
+#main #vitrine .showcase figcaption{
+ display:flex;align-items:center;justify-content:center;gap:20px;position:relative;
+ font:400 .875rem/1.4 var(--h-sans);color:#e2cdb8;margin:-6.8% 0 0;padding:0;min-height:44px;text-align:center
+}
+#main #vitrine .case-control{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;background:none;
+ border:0;color:#ffeaca;font:500 .9rem/1.4 var(--h-sans);min-height:44px;cursor:pointer
+}
+#main #vitrine .case-control svg{color:var(--gold)}
+#main #vitrine .case-control:hover{color:var(--gold)}
+#main #vitrine:lang(ar) .vitrine-credit,#main #doors:lang(ar) .folio-top>span{font-size:1rem;letter-spacing:0}
+#main #vitrine:lang(ar) .lead.hero__motion{font-size:clamp(1.1rem,1.42vw,1.4rem)!important;line-height:1.75!important}
+@media(max-width:1250px) {
+ #main #vitrine .short-label{display:inline}
+ #main #vitrine .long-label{display:none}
+}
+@media(max-width:960px) {
+ body .header.pap-nav.home-glass .header__row{width:calc(100% - 40px)!important;min-height:56px!important}
+ #main #vitrine{padding:calc(62px + env(safe-area-inset-top,0px)) 0 max(22px,env(safe-area-inset-bottom))!important;--pool:50%}
+ #main #vitrine:dir(rtl){--pool:50%}
+ #main #vitrine .hero__field{background:radial-gradient(ellipse 78% 45% at 50% 33%,#31090e 0%,#1a0509 55%,transparent),linear-gradient(#0c0305,#22060d)}
+ #main #vitrine .vitrine-layout{grid-template-columns:100%;width:min(540px,100% - 44px)}
+ #main #vitrine .showcase{grid-row:1;width:min(108%,45svh,540px)}
+ #main #vitrine .showcase figcaption{margin-top:-9%;font-size:.78rem;gap:17px}
+ #main #vitrine .case-control{font-size:.85rem}
+ #main #vitrine:lang(ar) .showcase :is(button,figcaption){font-size:.93rem}
+ #main #vitrine .vitrine-copy{padding:clamp(10px,2.4svh,24px) 0 0}
+ #main #vitrine .vitrine-credit{font-size:.66rem;letter-spacing:.16em;margin-bottom:12px;gap:12px}
+ #main #vitrine #opening{font-size:clamp(2.12rem,10.85vw,3.55rem)!important;line-height:1.06!important;letter-spacing:-.041em!important}
+ #main #vitrine:lang(ar) #opening{font-size:clamp(2.6rem,13.3vw,4rem)!important;line-height:1.16!important}
+ #main #vitrine .lead.hero__motion{font-size:1rem!important;line-height:1.46!important;margin-top:15px!important}
+ #main #vitrine:lang(ar) .lead.hero__motion{font-size:1.0625rem!important;line-height:1.65!important}
+ #main #vitrine .hero__links{margin-top:18px!important;gap:5px 16px}
+ #main #vitrine .hero__links>a{font-size:.9rem!important;min-height:46px!important}
+ #main #vitrine:lang(ar) .hero__links>a{font-size:1rem!important}
+ #main #vitrine .hero__links>a.ui{padding:10px 16px!important}
+}
+@media(max-height:755px) and (max-width:960px){
+ #main #vitrine .vitrine-credit{display:none}
+ #main #vitrine .showcase{width:min(102%,41svh)}
+ #main #vitrine .vitrine-copy{padding-top:5px}
+}
+@media(max-width:365px){
+ #main #vitrine .vitrine-layout{width:calc(100% - 34px)}
+ #main #vitrine .hero__links{gap:7px 11px}
+ #main #vitrine .hero__links>a{font-size:.82rem!important}
+ #main #vitrine .hero__links>a.ui{padding:9px 10px!important}
+ #main #vitrine .lead.hero__motion{font-size:.9375rem!important}
+}
+@media(max-width:960px) and (max-height:620px){
+ #main #vitrine .showcase{width:min(92%,36svh)}
+ #main #vitrine .lead.hero__motion{display:none!important}
+ #main #vitrine .showcase figcaption>span{display:none}
+}
+@media(min-width:600px) and (max-width:960px) and (max-height:540px){
+ #main #vitrine .vitrine-layout{width:92%;grid-template-columns:54% 46%}
+ #main #vitrine .showcase{grid-area:1/2;width:95%}
+ #main #vitrine #opening{font-size:2.25rem!important}
+}
+body[data-type-preview=home] #main #doors.doors {content-visibility:visible;padding-block-start:0!important}
+body #main #doors .home-example {
+ display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);
+ grid-template-rows:auto auto auto 1fr;column-gap:5%;align-items:center;padding-block:clamp(24px,3vw,48px) clamp(36px,5vw,80px);
+}
+body #main .home-example figure {display:contents}
+body #main .home-example h2 {grid-column:1/-1;margin:0 0 20px}
+body #main .home-example img {grid-column:1;grid-row:2/5;width:100%;height:auto;display:block}
+body #main .home-example figcaption {grid-column:2;align-self:start;text-align:start}
+body #main .home-example .hero-quote-reassurance {grid-column:2;margin:16px 0;align-self:center}
+body #main .home-example-links {grid-column:2;align-self:start}
+body #main .home-example-links a {display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+body #main .home-example-links .fast-set {padding:10px 18px;background:var(--pap-burgundy);color:var(--pap-field);text-decoration:none;margin-inline-end:14px}
+body #main .home-example-links .ramadan-quick-links {text-align:start;margin:8px 0 0}
+@media(max-width:760px){
+ body #main #doors .home-example {display:block}
+ body #main .home-example figure {display:block;margin:0}
+ body #main .home-example figcaption {margin-block-start:14px}
+}
+
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400 700;font-display:swap;src:url(/assets/kit-bodoni-italic.woff2) format("woff2")}
+body[data-page=home]{--display:var(--h-serif);--sans:var(--h-sans);--dark:var(--night);--header:80px}
+body[data-page=home] :is(p,h2,figure){margin:0}
+#main #vitrine{position:relative;--pool:73%;padding-bottom:clamp(38px,6vh,78px)!important}
+#main #vitrine .hero__field{position:absolute;overflow:hidden;z-index:-2;background:radial-gradient(ellipse at var(--pool) 47%,#5d1223 0%,#330916 37%,transparent 67%),linear-gradient(135deg,#16060a,#330817 53%,#140206)}
+#main #vitrine .silk-back{position:absolute;inset:-10%;background:url('/assets/papillon-home-171b65f86bb9.webp') center / cover;mix-blend-mode:luminosity;opacity:.52}
+#main #vitrine .edge-silk{pointer-events:none;position:absolute;bottom:-9%;inset-inline:-4%;height:31%;background:url('/assets/ribbon.svg') center / 100% 100% no-repeat;z-index:-1;filter:drop-shadow(0 12px 12px #110006aa)}
+#main #vitrine:dir(rtl) .edge-silk {scale:-1 1}
+#main #vitrine .case-frame.wrapped{background:url('/assets/vitrine-closed.webp') center / contain no-repeat}
+#main #vitrine .showcase .case-frame {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ mask-image:radial-gradient(ellipse 55% 65% at 52% 45%,black 63%,#000b 77%,transparent 97%),linear-gradient(90deg,transparent,#000 15% 86%,transparent),linear-gradient(0deg,transparent,#000 13% 94%,transparent);mask-composite:intersect}
+#main #vitrine .hero__links .home-occasion-link{text-decoration:underline!important;text-underline-offset:6px;text-decoration-color:#d8ac77ab!important}
+#main #vitrine .case-control{border:1px solid #e4c69973;border-radius:99px;padding:8px 18px;background:#230910cc;color:#ffefd7}
+#main #vitrine .case-control:hover{background:#391322}
+#main #vitrine .case-control span{min-width:5em;text-align:center}
+#main #vitrine .showcase figcaption{margin-top:-8%}
+#main #vitrine .hero__links>a{font-size:1rem!important}
+#main #vitrine .vitrine-credit:lang(ar){letter-spacing:normal}
+#main #doors.doors{background:var(--shell);color:var(--ink);padding-top:var(--space)!important}
+#doors>.wrap,#main .how21,.seal-invite{width:var(--measure);margin-inline:auto}
+#doors .folio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:24px}
+#doors .folio-top{display:flex;align-items:center;justify-content:space-between;grid-column:1/-1;flex-wrap:wrap;gap:8px}
+#main #doors .folio-top>span{font:400 var(--heading)/var(--line) var(--h-serif);text-transform:none;letter-spacing:var(--tracking);color:var(--ink);margin:0}
+.folio-top a,.quiet-preview,.home-example-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--wine)}
+.folio-entry{display:block;text-decoration:none;min-width:0}
+.folio-photo{display:block;position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--linen)}
+.folio-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .58s cubic-bezier(.21,.65,.19,1)}
+.folio-entry:is(:hover,:focus-visible) img{transform:scale(1.05)}
+.folio-item{display:grid;gap:8px;padding-top:20px}
+.folio-item strong{font:400 var(--heading)/var(--line) var(--h-serif);letter-spacing:var(--tracking)}
+.folio-item>span{color:var(--muted)}
+#main #doors .home-example{padding-block:var(--space);margin-top:var(--space);border-top:1px solid var(--stroke)}
+#main #doors .home-example .tin-window{aspect-ratio:1/1;max-width:none}
+#main #doors .home-example h2{max-width:14ch}
+#main #doors .home-example .hero-quote-reassurance{margin-top:0}
+.focus-rail{display:flex;flex-wrap:wrap;gap:8px 16px}
+.focus-rail button{background:transparent;border:none;border-bottom:1px solid transparent;min-height:44px;font-size:var(--label);padding:0;color:var(--muted)}
+.focus-rail button[aria-pressed=true]{color:var(--wine);border-color:currentColor}
+#main #doors .desk-story{margin:0}
+#main .how21,.seal-invite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--space);padding:var(--space) 0}
+#main .how21 .micro{color:var(--wine);margin-bottom:8px}
+#main .how21 img,.seal-invite img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#main .how21 a,.seal-invite a{margin:24px 16px 0 0}
+.seal-invite{padding-top:0}
+@media(max-width:960px){
+ #main #vitrine{padding-block:74px 32px!important}
+ #main #vitrine .edge-silk{height:20%;top:29%;bottom:auto;inset-inline:-40%}
+ #main #vitrine .silk-back{background-image:url('/assets/papillon-satin-portrait.webp')}
+ #main #vitrine .hero__links>a{font-size:var(--label)!important}
+ #main #vitrine .hero__links{gap:8px 16px}
+ #main #vitrine .showcase{width:min(107%,43svh,480px)}
+}
+@media(max-width:760px){
+ #doors .folio{grid-template-columns:100%;gap:16px}
+ #doors .folio-entry{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:16px}
+ .folio-photo{aspect-ratio:1}
+ .folio-item{padding:0;gap:4px}
+ .folio-item strong{font-size:var(--item)}
+ .folio-item>span{font-size:var(--label);line-height:1.4}
+ #main #doors .home-example figcaption{margin-block:12px!important}
+ #main #doors .home-example h2{max-width:none}
+ #main #doors .home-example{margin-top:var(--space);display:block}
+ #main #doors .home-example .tin-window{aspect-ratio:4/3}
+ #main .how21,.seal-invite{grid-template-columns:100%;gap:24px}
+}
+@media(max-width:365px){#main #vitrine .hero__links>a.ui{padding:10px!important}#main #vitrine .hero__links{column-gap:10px}}

@@ -1,0 +1,14 @@
+/* Extend the existing surfaces into device insets without changing normal viewports. */
+:root { --pap-safe-top:env(safe-area-inset-top,0px); --pap-safe-bottom:env(safe-area-inset-bottom,0px); }
+.header:not(.home-glass) { padding-block-start:var(--pap-safe-top); }
+body:has(.header) { padding-block-end:var(--pap-safe-bottom); }
+html:has(.header.interior) { scroll-padding-top:calc(80px + var(--pap-safe-top)); }
+body:has(#quote-find) {
+ padding-block-start:calc(clamp(1rem,4vw,4rem) + var(--pap-safe-top));
+ padding-block-end:calc(clamp(1rem,4vw,4rem) + var(--pap-safe-bottom));
+}
+/* The glass pane has its own offset; the safe area is additional, not a replacement. */
+.header.home-glass { padding-block-start:calc(12px + var(--pap-safe-top)); }
+@media (max-width:1199px) {
+ .header.home-glass { padding-block-start:calc(8px + var(--pap-safe-top)); }
+}

@@ -1,282 +1,298 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Papillon · Corporate gifts, branded and boxed</title>
-<meta name="description" content="Papillon makes corporate gifts, gift boxes, logo chocolates, desk pieces, portfolios and branded sets for companies and banks. Any logo, any colour, any quantity.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#150C1B">
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
-<meta property="og:title" content="Papillon · Corporate gifts, branded and boxed">
-<meta property="og:description" content="Corporate gifts for companies and banks. Any logo, any colour, any quantity.">
-<meta property="og:image" content="img/corporate-gifts.jpg">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="photos.css">
-</head>
-<body class="is-loading">
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><link rel="preload" href="/assets/kit-bodoni.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/kit-plex.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/kit-bodoni-italic.woff2" as="font" type="font/woff2" crossorigin><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Papillon · Made-to-order gifts</title>
+<meta name="theme-color" content="#250E17">
 
-<header class="bar" id="bar">
-  <a class="bar__mark" href="#top" aria-label="Papillon, home">
-    <img class="bar__logo" src="logo.png" alt="Papillon" data-brand="logo">
-  </a>
-  <nav class="bar__nav" aria-label="Sections">
-    <a href="#range">The catalogue</a>
-    <a href="#for">Who it is for</a>
-    <a href="#why">Why Papillon</a>
-  </nav>
-  <a class="btn btn--line bar__cta" href="#contact">Talk to Nada</a>
-</header>
 
-<main id="top">
 
-  <section class="hero" id="hero">
-    <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
-    <div class="hero__grain" aria-hidden="true"></div>
-    <div class="hero__frame" aria-hidden="true"></div>
 
-    <div class="hero__mark" id="mark">
-      <img src="logo.png" alt="Papillon, uniforms for life" data-brand="logo">
-    </div>
 
-    <div class="hero__inner">
-      <p class="eyebrow"><span data-brand="eyebrow">Corporate gifts · Catalog 2026</span></p>
-      <h1 class="hero__title">
-        <span class="line"><span>Made to</span></span>
-        <span class="line"><span><em>be given.</em></span></span>
-      </h1>
-      <p class="hero__lede">
-        Gift baskets, boxes, logo chocolates, desk pieces and portfolios, made to your logo
-        and your colours for companies and banks. You bring the brief, we design the piece.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--solid" href="#contact">Talk to Nada</a>
-        <a class="btn btn--ghost" href="#range">See the catalogue</a>
-      </div>
-      <p class="hero__meta">
-        <span class="dot" aria-hidden="true"></span>
-        Part of <a href="https://aphroditeholding.com" target="_blank" rel="noopener">Aphrodite Holding</a>
-      </p>
-    </div>
 
-    <div class="hero__cue" aria-hidden="true"><span></span></div>
-  </section>
 
-  <div class="strip" aria-hidden="true">
-    <div class="strip__track">
-      <span>Corporate gifts</span><span aria-hidden="true">·</span>
-      <span>Gift boxes</span><span aria-hidden="true">·</span>
-      <span>Logo chocolates</span><span aria-hidden="true">·</span>
-      <span>Desk pieces</span><span aria-hidden="true">·</span>
-      <span>Portfolios</span><span aria-hidden="true">·</span>
-      <span>Branded sets</span><span aria-hidden="true">·</span>
-      <span>Favors</span><span aria-hidden="true">·</span>
-      <span>Corporate gifts</span><span aria-hidden="true">·</span>
-      <span>Gift boxes</span><span aria-hidden="true">·</span>
-      <span>Logo chocolates</span><span aria-hidden="true">·</span>
-      <span>Desk pieces</span><span aria-hidden="true">·</span>
-      <span>Portfolios</span><span aria-hidden="true">·</span>
-      <span>Branded sets</span><span aria-hidden="true">·</span>
-      <span>Favors</span><span aria-hidden="true">·</span>
-    </div>
+<link rel="icon" type="image/png" href="/assets/papillon-home-6e4a6185020e.png">
+<link rel="preload" as="image" media="(prefers-reduced-motion:no-preference)" href="/assets/papillon-home-076efc0d4a41.webp"><template id="opening-stage"><div class="hero__entrance"><div class="hero__door" data-side="left"></div><div class="hero__door" data-side="right"></div><div class="hero__intro" aria-hidden="true"><span class="hero__welcome">Welcome to</span><span class="hero__intro-mark" aria-hidden="true"><img class="tied-mark" src="/assets/papillon-home-ea3e7d98b39a.png" width="96" height="58" alt=""><span class="thread"><img width="1440" height="792" alt="" src="/assets/papillon-home-076efc0d4a41.webp"></span></span><span class="hero__intro-name"><span class="hero__intro-text"><span>Papillon</span></span></span></div><button type="button" class="hero__enter" dir="ltr">Skip</button></div></template><script>(()=>{
+  const root=document.documentElement, template=document.getElementById('opening-stage');
+  const stage=template.content.firstElementChild;
+  template.remove();
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const key='papillon-welcome-128'
+  const here=new URL(location.href),replay=here.searchParams.get('intro')==='1'
+  if(replay){
+    here.searchParams.delete('intro')
+    try{history.replaceState(history.state,'',here)}catch{}
+  }
+  try {
+    if(motion.matches || navigator.connection?.saveData || location.hash || !stage.animate || (!replay&&sessionStorage.getItem(key)))return stage.remove();
+    sessionStorage.setItem(key,'1');
+  } catch { if(motion.matches||location.hash||!stage.animate)return stage.remove(); }
+
+  const events=['pointerdown','touchstart','keydown','wheel','click','pagehide'];
+  let active=true, closed=true, start, decoded=false;
+  const select=s=>stage.querySelector(s);
+  const atlas=select('.thread img');
+  const animations=[], timers=[];
+  function at(ms,fn){
+    timers.push(setTimeout(()=>{
+      if(!active)return;
+      try{fn()}catch{finish('error')}
+    },Math.max(0,start+ms-performance.now())));
+  }
+  const mark=label=>performance.mark('papillon-'+label);
+  function reveal(){
+    if(!closed)return;
+    closed=false;
+    root.classList.remove('entrance-pending');
+    stage.remove();
+    mark('overlay-gone');
+  }
+  function finish(reason){
+    if(!active)return;
+    active=false;
+    reveal();
+    animations.forEach(a=>a.cancel());
+    events.forEach(e=>window.removeEventListener(e,dismiss,true));
+    motion.removeEventListener('change',dismiss);
+    timers.forEach(clearTimeout);
+    clearTimeout(watchdog);
+    root.dataset.entrance=reason;
+    mark('hero-settled');
+  }
+  function dismiss(e){
+    if(e?.type==='keydown'&&['Shift','Alt','Control','Meta'].includes(e.key))return;
+    finish('dismissed')
+  }
+  let watchdog=setTimeout(()=>finish('timeout'),4000);
+  events.forEach(e=>window.addEventListener(e,dismiss,{capture:true,passive:true}));
+  motion.addEventListener('change',dismiss);
+  root.append(stage);
+  root.classList.add('entrance-pending');
+  mark('overlay-armed');
+
+  // All effects use the same document clock, including the sprite frame steps.
+  function play(el,frames,delay,duration,easing='linear'){
+    const effect=el.animate(frames,{duration,delay,easing,fill:'both'});
+    effect.startTime=start;
+    animations.push(effect);
+  }
+  function begin(time){
+    if(!active || start!==undefined)return;
+    start=time;
+    // Keep pre-paint failure protection, then use the same epoch as the motion timeline.
+    clearTimeout(watchdog);
+    watchdog=setTimeout(()=>finish('timeout'),Math.max(0,start+4000-performance.now()));
+    const cubic='cubic-bezier(.33333,1,.66667,1)';
+    play(select('.hero__welcome'),[
+      {opacity:0,transform:'translateY(9px)',easing:cubic},
+      {opacity:1,transform:'translateY(0)',offset:.19},
+      {opacity:1,transform:'translateY(0)',offset:.78},
+      {opacity:0,transform:'translateY(-7px)'}
+    ],0,1880);
+    play(select('.hero__enter'),{opacity:[1,0]},1860,230);
+    at(2090,()=>{select('.hero__enter').hidden=true});
+    // One strip. Wind through the baked turns, seat the knot, then pull it free.
+    const strip=select('.thread');
+    const pose=(index,ms)=>({
+      transform:'translate('+(-100*(index%6)/6)+'%,'+(-100*Math.floor(index/6)/6)+'%)',
+      offset:ms/2200,easing:'steps(1,end)'
+    });
+    const frames=[];
+    for(let i=0;i<36;i++)frames.push(pose(35-i,i*600/36));
+    for(let i=0;i<36;i++)frames.push(pose(i,1600+i*600/36));
+    frames.push(pose(35,2200));
+    play(atlas,frames,0,2200);
+    const contour=(loose,tied)=>[
+      {opacity:loose,offset:0,easing:'steps(1,end)'},
+      {opacity:tied,offset:600/1600,easing:'steps(1,end)'},
+      {opacity:loose,offset:1}
+    ];
+    play(select('.tied-mark'),contour(0,1),0,1600);
+    play(strip,contour(1,0),0,1600);
+    play(strip,[
+      {transform:'translate(-12%,10%) rotate(-10deg) scale(1.24)',easing:'cubic-bezier(.24,.68,.3,1)'},
+      {transform:'translate(0,0) rotate(0deg) scale(1)',offset:600/2600},
+      {transform:'translate(0,0) rotate(0deg) scale(1)',offset:1600/2600,easing:'ease-in'},
+      {transform:'translate(1vw,-2vh) scale(1.12)',offset:1960/2600,easing:'ease-out'},
+      {transform:'translate(8vw,-6vh) scale(1.72)',offset:2200/2600,easing:'cubic-bezier(.43,.02,.64,1)'},
+      {transform:'translate(calc(55vw + 230px),calc(-25vw - 96px)) scale(2)'}
+    ],0,2600);
+    play(select('.hero__intro-mark'),[
+      {transform:'scale(1)',easing:cubic},
+      {transform:'scale(1.045)',offset:.5,easing:'ease-in-out'},
+      {transform:'scale(1)'}],510,190);
+    at(320,()=>{
+      const word=select('.hero__intro-text');
+      if(root.lang==='ar'){
+        play(word,{opacity:[0,1],transform:['translateY(6px)','none']},500,510,cubic);
+      }else{
+        play(word,{transform:['translateX(-100%)','translateX(0%)']},500,510,cubic);
+        play(word.firstElementChild,{transform:['translateX(100%)','translateX(0%)']},500,510,cubic);
+      }
+      play(word.parentElement,{opacity:[1,0]},1720,240,cubic);
+      for(const [i,door] of stage.querySelectorAll('.hero__door').entries())
+        play(door,{transform:['translate3d(0,0,0) rotateY(0deg)','translate3d('+(i?103:-103)+'%,0,0) rotateY('+(i?30:-30)+'deg)']},2200,400,'cubic-bezier(.58,0,.23,1)');
+    });
+    at(715,()=>root.classList.add('warm-head'));
+    at(890,()=>root.classList.add('warm-title'));
+    at(1370,()=>root.classList.add('warm-work'));
+    at(1600,()=>{
+      if(!decoded || decoded>start+1600)finish('decode-timeout');
+      else mark('unthread');
+    });
+    at(2600,()=>{
+      reveal();
+      document.querySelectorAll('.hero__motion,.hero__scroll').forEach((el,i)=>{
+        play(el,{transform:['perspective(1080px) translateY('+(i===0?30:19)+'px) rotateX(-8deg)','perspective(1080px) translateY(0) rotateX(0deg)']},2600+i*60,700,'cubic-bezier(.215,.61,.355,1)');
+      });
+    });
+    at(3450,()=>finish('complete'));
+  }
+  function launch(time){
+    try{begin(time)}catch{finish('error')}
+  }
+  try{
+    atlas.addEventListener('error',()=>finish('asset-error'),{once:true});
+    const ready=()=>{
+      atlas.decode().then(()=>{decoded=performance.now();mark('atlas-ready')},()=>finish('asset-error'));
+    };
+    if(atlas.complete && atlas.naturalWidth)ready();
+    else atlas.addEventListener('load',ready,{once:true});
+    if(window.PerformanceObserver && PerformanceObserver.supportedEntryTypes.includes('paint')){
+      const observer=new PerformanceObserver((list)=>{
+        const paint=list.getEntries().find(e=>e.name==='first-paint');
+        if(!paint)return;
+        observer.disconnect();
+        launch(paint.startTime);
+      });
+      observer.observe({type:'paint',buffered:true});
+      const fallback=performance.now();
+      timers.push(setTimeout(()=>{observer.disconnect();launch(performance.getEntriesByName('first-paint')[0]?.startTime ?? fallback)},650));
+    }else requestAnimationFrame(launch);
+  }catch{finish('error')}
+})();
+</script><meta name="description" content="The gift is theirs. The signature is yours."><meta property="og:title" content="Papillon · Made-to-order gifts"><meta property="og:description" content="The gift is theirs. The signature is yours."><script>try{sessionStorage.removeItem("papillon-inquiry-draft");localStorage.removeItem("papillon-locale")}catch{}</script>
+<meta property="og:image" content="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/assets/tray-1200.webp"><meta property="og:image:alt" content="Papillon chocolate tray with ivory roses">
+<link rel="canonical" href="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/"><meta property="og:url" content="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/"><meta name="twitter:card" content="summary"><link rel="alternate" hreflang="en" href="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/"><link rel="alternate" hreflang="ar" href="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/ar/"><link rel="alternate" hreflang="x-default" href="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/#organisation","@type":"Organization","name":"Papillon","url":"https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/"},{"@id":"https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/#atelier","@type":"LocalBusiness","name":"Papillon Atelier","url":"https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/","parentOrganization":{"@id":"https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/#organisation"},"location":{"@type":"City","name":"Cairo","containedInPlace":{"@type":"Country","name":"Egypt"}}}]}</script>
+<script defer src="/assets/control-system.js"></script>
+<script src="/assets/vitrine-motion.js" defer></script><script defer src="/assets/signature.js"></script>
+<script defer src="/assets/mobile-menu.js"></script>
+<style>.hero__entrance{display:none;position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;color:#f5ede1;direction:ltr;perspective:155vmax}
+.hero__welcome{display:flex;gap:16px;align-items:center;justify-content:center;margin-bottom:clamp(18px,3.25vh,34px);font:500 .84rem/1.6 var(--sans,system-ui);letter-spacing:.21em;text-transform:uppercase}
+:lang(ar) .hero__welcome{font-size:1.12rem;letter-spacing:0}
+.hero__welcome:before,.hero__welcome:after{content:"";height:1px;width:37px;background:currentColor;opacity:.5}
+.hero__door[data-side=left]{transform-origin:left center;background:linear-gradient(106deg,#3a0b14 27%,#521627 88%,#390f1c)}
+.hero__door[data-side=right]{transform-origin:right center;background:linear-gradient(74deg,#390f1c,#521627 12%,#3a0b14 73%)}
+.hero__enter{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));inset-inline:0;margin:auto;min-height:44px;width:max-content;color:inherit;background:none;border:0;padding:6px 20px;font:400 .92rem/1.45 var(--sans,system-ui);pointer-events:auto;cursor:pointer}
+.hero__enter:focus-visible{outline:2px solid currentColor}
+.hero__enter span{margin-inline-start:.4em}
+
+.entrance-pending .hero__entrance{display:block}
+.entrance-pending :is(.header,.hero .wrap){opacity:0}
+.hero__door{position:absolute;inset-block:0;width:50.1%;background:var(--dark)}
+.hero__door[data-side=left]{left:0}
+.hero__door[data-side=right]{right:0}
+.hero__intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-inline:16px}
+.hero__intro-mark{position:relative;width:120px;aspect-ratio:96/58;flex:none}
+.tied-mark{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.thread{direction:ltr;position:absolute;left:-50%;top:-75.86207%;width:250%;height:227.58621%;overflow:hidden;transform-origin:40% 62.121212%;transform:translate(-12%,10%) rotate(-10deg) scale(1.24)}
+.thread img{transform:translate(-83.333333%,-83.333333%);width:600%;max-inline-size:none;height:600%}
+.hero__intro-name{font:400 4rem/4rem var(--display);letter-spacing:-.02em;margin:16px 0 0}
+.hero__intro-text>span,.hero__intro-text{display:block}
+:lang(en) .hero__intro-text{overflow:hidden;padding:12px 0;margin:-12px -4px}
+:lang(ar) .hero__intro{direction:rtl}
+:lang(ar) .hero__intro-name{line-height:5.125rem;letter-spacing:0;margin:12px 0 0}
+@media(max-width:767px){
+ .hero__intro-mark{width:88px}
+ .hero__intro-name{font-size:3rem;line-height:3.125rem;margin:12px 0 0}
+ :lang(ar) .hero__intro-name{line-height:4rem;margin:8px 0 0}
+ .header.home-glass:has(details[open]){background:var(--dark)}
+}
+:lang(en) .hero__intro-text{transform:translateX(-100%)}
+:lang(en) .hero__intro-text>span{padding-inline:4px;transform:translateX(100%)}
+:lang(ar) .hero__intro-text{opacity:0}
+
+</style><link rel="stylesheet" href="/assets/kit-fonts.css"><link rel="stylesheet" href="/assets/page-chrome.css"><link rel="stylesheet" href="/assets/house.css"><link rel="stylesheet" href="/assets/home-hero.css"><link rel="stylesheet" href="/assets/desk-story.css"><link rel="stylesheet" href="/assets/atelier-system.css"><link rel="stylesheet" href="/assets/collections.css"><script defer src="/assets/atelier-experience.js"></script></head>
+<body data-page="home" data-type-preview="home"><a class="skip" href="#main">Skip to content</a>
+<header class="header pap-nav home-glass dark"><div class="wrap header__row"><a aria-current="page" class="wordmark" href="/"><img width="96" height="50" src="/assets/mark.png" alt="">Papillon</a><nav class="pap-nav-primary" aria-label="Main navigation"><a class="ui" href="/catalogue/">Catalogue</a><a class="ui" href="/corporate/">Corporate</a><a class="ui" href="/celebrations/">Celebrations</a><a class="ui" href="/inquiry/#studio">3D Studio</a></nav><div class="header__end"><a class="ui header__inquiry" href="/inquiry/">Request a quote</a><a class="ui pap-nav-language" data-locale lang="ar" href="/ar/">العربية</a></div><details><summary class="ui" data-open="Menu" data-close="Close">Menu</summary></details><nav class="menu-nav" aria-label="Main navigation"><a class="ui" href="/catalogue/">Catalogue</a><a class="ui" href="/corporate/">Corporate</a><a class="ui" href="/celebrations/">Celebrations</a><a class="ui" href="/inquiry/#studio">3D Studio</a><a class="ui" href="/atelier/">Atelier</a><a class="ui" href="/orders/">My quote requests</a><a class="ui pap-menu-language" data-locale lang="ar" href="/ar/">العربية</a></nav></div></header>
+<main id="main">
+<section class="hero dark vitrine" id="vitrine" aria-labelledby="opening">
+<div class="hero__field" aria-hidden="true"><div class="silk-back"></div></div>
+<div class="edge-silk" aria-hidden="true"></div><div class="vitrine-layout">
+<div class="vitrine-copy">
+<p class="vitrine-credit">Cairo<i aria-hidden="true"></i>Gifting atelier</p>
+<h1 class="hero__motion" id="opening"><span>The gift is theirs.</span> <span>The signature is yours.</span></h1>
+<p class="lead hero__motion">Made-to-order gifts for companies and celebrations, personalised with your name or logo.</p><div class="hero__links hero__motion"><a class="ui" href="/inquiry/?track=corporate#studio" title="Company: start with a set">Design a company gift</a><a class="home-occasion-link" href="/catalogue/?track=celebrations"><span class="long-label" title="For a celebration: browse pieces">Explore celebrations</span><span class="short-label">Celebrations</span></a></div>
+</div>
+<figure class="showcase" aria-labelledby="case-caption">
+<div class="case-frame">
+<img class="case-print" fetchpriority="high" width="1040" height="1040" src="/assets/vitrine-open.webp" alt="Open burgundy case with a notebook, gold pen and card holder">
+<canvas aria-hidden="true" hidden></canvas>
+</div>
+<figcaption id="case-caption"><button type="button" class="case-control" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"><path d="M3 10v9l9 3 9-3v-9M12 13v9M2 8l10-5 10 5-10 5z"/></svg><span>Open box</span></button></figcaption>
+</figure>
+</div></section>
+<section class="doors light" id="doors"><div class="wrap"><nav class="folio" aria-label="Collections">
+ <div class="folio-top"><span>The collections</span><a class="ui" href="inquiry/?track=corporate&amp;bulk=1#inquiry-section">Corporate or bulk request </a></div>
+ <a href="celebrations/" class="folio-entry">
+ <span class="folio-photo"><picture class="editorial-image"><source type="image/avif" srcset="/assets/tray-480.avif 480w, /assets/tray-800.avif 800w" sizes="(max-width:680px) 86px, 160px"><img src="/assets/tray-480.webp" srcset="/assets/tray-360.webp 360w, /assets/tray-480.webp 480w, /assets/tray-800.webp 800w, /assets/tray-1200.webp 1200w" sizes="(max-width:680px) 86px, 160px" loading="lazy" fetchpriority="low" decoding="async" alt="" ></picture></span>
+ <span class="folio-item"><strong>Celebrations</strong><span>Silver trays, favours and printed chocolate</span></span>
+ </a>
+ <a href="corporate/" class="folio-entry">
+ <span class="folio-photo"><picture class="editorial-image"><source type="image/avif" srcset="/assets/desk-480.avif 480w, /assets/desk-800.avif 800w" sizes="(max-width:680px) 86px, 160px"><img src="/assets/desk-480.webp" srcset="/assets/desk-360.webp 360w, /assets/desk-480.webp 480w, /assets/desk-720.webp 720w, /assets/desk-1200.webp 1200w" sizes="(max-width:680px) 86px, 160px" loading="lazy" decoding="async" alt="" ></picture></span>
+ <span class="folio-item"><strong>Corporate</strong><span>Welcome kits, desk sets and seasonal gifts</span></span>
+ </a>
+ <a href="/catalogue/" class="folio-entry">
+ <span class="folio-photo"><picture class="house-cover"><source media="(max-width:760px)" srcset="/assets/catalogue-power-bank-400.webp 400w,/assets/catalogue-power-bank-720.webp 720w" sizes="104px"><img src="/assets/catalogue-power-bank-640.webp" srcset="/assets/catalogue-power-bank-400.webp 400w, /assets/catalogue-power-bank-640.webp 640w, /assets/catalogue-power-bank-1000.webp 1000w" sizes="160px" width="640" height="800" alt="" loading="lazy" decoding="async"></picture></span>
+ <span class="folio-item"><strong>Catalogue</strong><span>Browse all 32 gifts</span></span>
+ </a>
+</nav>
+<section class="home-example" aria-labelledby="tin-title">
+<h2 id="tin-title">Inside the Ramadan tin.</h2>
+<figure><div class="tin-window"><picture class="tin-photo"><source media="(max-width:900px)" srcset="/assets/ramadan-360.webp 360w, /assets/ramadan-720.webp 720w" sizes="(max-width:760px) 88vw,40vw"><img alt="Printed cups, dates and dried figs in an open red patterned Ramadan tin" loading="lazy" src="/assets/ramadan-800.webp" srcset="/assets/ramadan-360.webp 360w, /assets/ramadan-480.webp 480w, /assets/ramadan-800.webp 800w, /assets/ramadan-1200.webp 1200w" sizes="(min-width:901px) min(37vw, 560px), (min-width:761px) 48vw, calc(100vw - 40px)" width="800" height="1067"></picture></div><figcaption>Commission detail · printed cups</figcaption></figure>
+<p class="hero-quote-reassurance">The crescent on the lid and lanterns on the cups were printed for the same Ramadan commission. Look closer at the pattern or try your own logo.</p>
+<div class="home-example-links"><a class="fast-set" href="catalogue/?q=Ramadan">Explore this set</a><a class="quiet-preview" href="/inquiry/?gift=ramadan#proofs">Try your logo</a></div>
+</section><section id="desk-study" class="desk-story" aria-labelledby="desk-title">
+ <div class="desk-scene" dir="ltr" role="img" aria-label="Design concept with a notebook, a pen and a card holder in a hinged presentation box">
+  <div class="case-shadow"></div>
+  <div class="desk-case">
+   <div class="case-base"></div><div class="case-wall case-wall-front"></div><div class="case-wall case-wall-right"></div><div class="case-wall case-wall-left"></div>
+   <div class="case-insert">
+    <div class="leather-book"><i class="stamp-bow"></i><i class="book-band"></i></div>
+    <div class="writing-pen"><i></i></div>
+    <div class="leather-wallet"><i class="stamp-bow"></i></div>
+   </div>
+   <div class="case-lid"><div class="case-face"><i class="stamp-bow"></i></div><div class="case-lining"><i class="stamp-bow"></i></div></div>
   </div>
+ </div>
+ <div class="desk-copy">
+  <h2 id="desk-title">One signature.<br>Three pieces.</h2>
+  <p>A notebook, pen and card holder. Pick a colour, then add your logo in Studio.</p>
+  <div class="desk-tools" hidden></div><div class="desk-actions"><a href="inquiry/?kit=executive&amp;finish=claret&amp;edge=gold#studio">Design this set </a><button type="button" class="study-toggle" aria-pressed="true" hidden>Close box</button></div>
+ </div>
+</section></div></section><section class="wrap how21"><div><p class="micro">From idea to delivery</p><h2>Before we make it.</h2><p>Choose a set or send a reference. We confirm quantities, timing and price, then share artwork for your approval before production.</p><a class="fast-set" href="inquiry/">Request a quote</a><a class="quiet-preview" href="atelier/">Explore the work</a></div><img src="/assets/giving-480.webp" srcset="/assets/giving-480.webp 480w,/assets/giving-800.webp 800w,/assets/giving-1200.webp 1200w" sizes="(max-width:760px) 90vw,45vw" width="1200" height="800" loading="lazy" decoding="async" alt="A burgundy gift tied with an ivory bow changing hands · illustration"></section><section class="seal-invite"><picture class="editorial-image"><source type="image/avif" srcset="/assets/atelier-480.avif 480w, /assets/atelier-800.avif 800w" sizes="(max-width:760px) 100vw, 48vw"><img loading="lazy" decoding="async" alt="" src="/assets/atelier-800.webp" srcset="/assets/atelier-480.webp 480w, /assets/atelier-800.webp 800w, /assets/atelier-1200.webp 1200w" sizes="(max-width:760px) 100vw, 48vw"></picture><div><h2>Two names, one seal.</h2><p>See your names and date on a gold seal, then save the design to share with your family.</p><a class="atelier-button" href="/customise/">Personalise a seal</a></div></section></main><footer class="house-foot" id="contact">
+ <div class="house-inner">
+ <div class="house-invite"><h2>Every commission begins with a conversation.</h2>
+ <a href="/inquiry/">Request a quote</a></div>
+ <div class="house-directory">
+ <div class="house-address"><p>Papillon · Cairo, Egypt</p><dl class="business-contact business-contact--footer" aria-label="Contact details"><div><dt>Email</dt><dd><a href="mailto:ahmedramyeais@gmail.com"><bdi dir="ltr">ahmedramyeais@gmail.com</bdi></a></dd></div><div><dt>Phone</dt><dd><a href="tel:+201066887759"><bdi dir="ltr">+20 10 6688 7759</bdi></a></dd></div></dl></div>
+ <nav aria-label="Collections"><a href="/catalogue/">Catalogue</a><a href="/corporate/">Corporate</a><a href="/celebrations/">Celebrations</a><a href="/atelier/">The Atelier</a><a href="/customise/">Personalise a seal</a></nav>
+ <nav aria-label="Help"><a href="/orders/">My quote requests</a><a href="/how-it-works/">How it works</a><a href="/planning/">Planning</a><a href="/occasions/">Occasions</a><a href="/contact/">Contact</a><a href="/faq/">FAQ</a></nav>
+ </div>
+ <div class="house-legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/purchase-terms/">Purchase terms</a><a href="/cookie-preferences/">Cookie preferences</a><div class="footer-motion-dock"><a class="silk-switch" href="?intro=1">Replay welcome</a></div></div>
+ </div></footer>
 
-  <section class="sect range" id="range">
-    <div class="sect__head">
-      <p class="label"><span class="label__n">01</span> The catalogue</p>
-      <h2 class="sect__title">Eleven things, <em>all yours.</em></h2>
-      <p class="sect__lede">Every piece below is made to order with your logo, your colours and your contents.</p>
-    </div>
+<script>(function(){
+  const menu=document.querySelector('details');
+  if(menu){
+    const summary=menu.querySelector('summary');
+    const sync=()=>{summary.textContent=menu.open?summary.dataset.close:summary.dataset.open};
+    menu.addEventListener('toggle',sync);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;summary.focus()}});
+    menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.open=false}));
+  }
+  const locale=[...document.querySelectorAll('[data-locale]')];
+  locale.forEach(a=>a.addEventListener('click',()=>{
+    const target=new URL(a.href); target.search=location.search;target.hash=location.hash;a.href=target;
 
-    <div class="grid">
-
-      <article class="pcard" data-i="0">
-        <figure class="pcard__fig ph ph-corporate-gifts" role="img" aria-label="Branded gift tray of chocolates and sweets for arb"></figure>
-        <div class="pcard__body">
-          <h3 class="pcard__name">Corporate gifts</h3>
-          <p class="pcard__copy">Branded gift baskets and trays for your clients and teams. Chocolates, sweets and seasonal details, wrapped with your logo and colours.</p>
-          <p class="pcard__shown">Shown for Several and arb</p>
-        </div>
-      </article>
-
-      <article class="pcard" data-i="1">
-        <figure class="pcard__fig ph ph-gift-boxes" role="img" aria-label="Gold gift box packed with logo chocolates for arb"></figure>
-        <div class="pcard__body">
-          <h3 class="pcard__name">Gift boxes</h3>
-          <p class="pcard__copy">Glass and gold gift boxes and festive treat boxes, packed with logo chocolates and sweets.</p>
-          <p class="pcard__shown">Shown for arb</p>
-        </div>
-      </article>
-
-      <article class="pcard" data-i="0">
-        <figure class="pcard__fig ph ph-logo-chocolates" role="img" aria-label="Rows of chocolates wrapped in printed logo sleeves"></figure>
-        <div class="pcard__body">
-          <h3 class="pcard__name">Logo chocolates &amp; labels</h3>
-          <p class="pcard__copy">Chocolates wrapped with your logo, plus printed stickers and engraved metal plates.</p>
-          <p class="pcard__shown">Shown for Touche, arb and Several</p>
-        </div>
-      </article>
-
-      <article class="pcard" data-i="1">
-        <figure class="pcard__fig ph ph-desk-pieces" role="img" aria-label="Crystal desk card holder with an engraved arb plate"></figure>
-        <div class="pcard__body">
-          <h3 class="pcard__name">Desk pieces</h3>
-          <p class="pcard__copy">Engraved desk gifts that stay on the desk all year: sand art, crystal phone stands and card holders with the company plate.</p>
-          <p class="pcard__shown">Shown for arb</p>
-        </div>
-      </article>
-
-      <article class="pcard" data-i="2">
-        <figure class="pcard__fig ph ph-portfolios-stationery" role="img" aria-label="Leather portfolio with an arb metal plate"></figure>
-        <div class="pcard__body">
-          <h3 class="pcard__name">Portfolios &amp; stationery</h3>
-          <p class="pcard__copy">Leather portfolios, smart organisers, pens and keychains, engraved or printed with your logo.</p>
-          <p class="pcard__shown">Shown for arb and Aphrodite Holding</p>
-        </div>
-      </article>
-
-      <article class="pcard" data-i="0">
-        <figure class="pcard__fig ph ph-branded-sets" role="img" aria-label="A branded set of notebook, power bank, cable and tote for apps"></figure>
-        <div class="pcard__body">
-          <h3 class="pcard__name">Branded sets</h3>
-          <p class="pcard__copy">A complete set for your team or clients: tote bag, bottle, notebooks, portfolio, lamp, power bank, speaker and more.</p>
-          <p class="pcard__shown">Shown for apps</p>
-        </div>
-      </article>
-
-      <article class="pcard" data-i="1">
-        <figure class="pcard__fig ph ph-pens-accessories" role="img" aria-label="Pen in a presentation box beside printed cards"></figure>
-        <div class="pcard__body">
-          <h3 class="pcard__name">Pens &amp; accessories</h3>
-          <p class="pcard__copy">Premium pens in presentation boxes, stylus pens and charging cable keychains, all with your logo.</p>
-          <p class="pcard__shown">Shown for apps</p>
-        </div>
-      </article>
-
-      <article class="pcard" data-i="2">
-        <figure class="pcard__fig ph ph-totes-pins-lamps" role="img" aria-label="Branded tote bag with the apps logo"></figure>
-        <div class="pcard__body">
-          <h3 class="pcard__name">Totes, pins &amp; lamps</h3>
-          <p class="pcard__copy">Branded tote bags, metal logo pins and rechargeable table lamps, finished with your identity.</p>
-          <p class="pcard__shown">Shown for apps</p>
-        </div>
-      </article>
-
-      <article class="pcard" data-i="0">
-        <figure class="pcard__fig ph ph-executive-portfolios" role="img" aria-label="Blush executive portfolio with a metal logo plate"></figure>
-        <div class="pcard__body">
-          <h3 class="pcard__name">Executive portfolios</h3>
-          <p class="pcard__copy">Portfolios in black and blush, with a metal logo plate and organised inside pockets.</p>
-          <p class="pcard__shown">Shown for apps</p>
-        </div>
-      </article>
-
-      <article class="pcard" data-i="1">
-        <figure class="pcard__fig ph ph-favors" role="img" aria-label="Gold-rimmed tulle favors with satin bows and sugared almonds"></figure>
-        <div class="pcard__body">
-          <h3 class="pcard__name">Favors</h3>
-          <p class="pcard__copy">Gold-rimmed tulle favors with satin bows, sugared almonds and dried baby's breath. Mirrored gold tag with a custom name.</p>
-          <p class="pcard__shown">Colours, ribbon and tag wording are custom</p>
-        </div>
-      </article>
-
-      <article class="pcard" data-i="2">
-        <figure class="pcard__fig ph ph-ramadan-boxes" role="img" aria-label="Ramadan tin of dates, figs and apricots with printed coffee cups"></figure>
-        <div class="pcard__body">
-          <h3 class="pcard__name">Ramadan gift boxes</h3>
-          <p class="pcard__copy">Festive tin boxes with dates, figs and apricots, plus a set of printed coffee cups.</p>
-          <p class="pcard__shown">Seasonal · corporate quantities available</p>
-        </div>
-      </article>
-
-      <article class="pcard pcard--cta" data-i="1">
-        <div class="pcard__body">
-          <h3 class="pcard__name">Something else in mind?</h3>
-          <p class="pcard__copy">Most of what Papillon makes starts as an idea rather than a catalogue page. Bring the occasion, the brand and the number of pieces.</p>
-          <a class="btn btn--solid pcard__cta" href="#contact">Talk to Nada</a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="sect for" id="for">
-    <div class="sect__head sect__head--tight">
-      <p class="label"><span class="label__n">02</span> Who it is for</p>
-      <h2 class="sect__title">For companies <em>and banks.</em></h2>
-    </div>
-
-    <div class="for__inner">
-      <p class="for__lede">Papillon works with companies and banks on the gifts they hand to clients, teams and guests. Everything is made to order, so the same piece can carry one brand or a hundred.</p>
-      <div class="for__clients">
-        <p class="for__clients-label">Work shown in the catalogue</p>
-        <ul class="for__list">
-          <li>Several</li>
-          <li>arb</li>
-          <li>Aphrodite Holding</li>
-          <li>apps</li>
-          <li>Touche</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sect why" id="why">
-    <div class="sect__head sect__head--tight">
-      <p class="label"><span class="label__n">03</span> Why Papillon</p>
-      <h2 class="sect__title">Your logo, <em>on everything.</em></h2>
-    </div>
-
-    <dl class="why__list">
-      <div class="why__item" data-i="0">
-        <dt>Any logo, any colour</dt>
-        <dd>Chocolates wrapped with your logo, printed stickers, engraved metal plates, printed tote bags. Any logo, colours and contents to match your brand.</dd>
-      </div>
-      <div class="why__item" data-i="1">
-        <dt>Any quantity, any season</dt>
-        <dd>Custom orders for any quantity, from a single tray to festive boxes, Ramadan tins and end-of-year gifts.</dd>
-      </div>
-      <div class="why__item" data-i="2">
-        <dt>Work we can show</dt>
-        <dd>The catalogue is full of pieces made for real clients: Several, arb, Aphrodite Holding, apps and Touche.</dd>
-      </div>
-    </dl>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="contact__inner">
-      <div class="contact__head">
-        <p class="label"><span class="label__n">04</span> Start a conversation</p>
-        <h2 class="contact__title">Let's design <em>yours.</em></h2>
-        <p class="contact__lede">Tell us the occasion, the quantity and the brand. We come back with the piece, the colours and what it costs.</p>
-      </div>
-
-      <div class="contact__direct">
-        <p class="contact__line"><span>Contact</span> Nada Salama</p>
-        <p class="contact__line"><span>Phone</span> <a href="tel:+201221427887" data-brand="phone">+20 12 21427887</a></p>
-        <p class="contact__line"><span>Facebook</span> <a href="https://facebook.com/papillon.uniforms" target="_blank" rel="noopener">facebook.com/papillon.uniforms</a></p>
-        <div class="contact__actions">
-          <a class="btn btn--solid" href="tel:+201221427887">Call Nada</a>
-          <a class="btn btn--ghost" href="https://facebook.com/papillon.uniforms" target="_blank" rel="noopener">Message on Facebook</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <div class="foot__row">
-      <span class="foot__name" data-brand="name">Papillon</span>
-      <span class="foot__group">Part of <a href="https://aphroditeholding.com" target="_blank" rel="noopener">Aphrodite Holding</a></span>
-      <span class="foot__copy">© <span id="year">2026</span> Papillon</span>
-    </div>
-  </footer>
-
-</main>
-
-<script src="brand.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+  }));
+})();</script><script src="/assets/edition.js" defer></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b7b65ffbb5c654',t:'MTc5NzUyOTIyMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b7b65ffbb5c654',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

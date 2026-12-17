@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><link rel="preload" href="/assets/kit-amiri.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/kit-plex-ar.woff2" as="font" type="font/woff2" crossorigin><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بابيون · هدايا تُصنع حسب الطلب</title>
+<meta name="theme-color" content="#250E17">
+
+
+
+
+
+
+<link rel="icon" type="image/png" href="/assets/papillon-home-6e4a6185020e.png">
+<link rel="preload" as="image" media="(prefers-reduced-motion:no-preference)" href="/assets/papillon-home-076efc0d4a41.webp"><template id="opening-stage"><div class="hero__entrance"><div class="hero__door" data-side="left"></div><div class="hero__door" data-side="right"></div><div class="hero__intro" aria-hidden="true"><span class="hero__welcome">أهلًا بك في</span><span class="hero__intro-mark" aria-hidden="true"><img class="tied-mark" src="/assets/papillon-home-ea3e7d98b39a.png" width="96" height="58" alt=""><span class="thread"><img width="1440" height="792" alt="" src="/assets/papillon-home-076efc0d4a41.webp"></span></span><span class="hero__intro-name"><span class="hero__intro-text"><span>بابيون</span></span></span></div><button type="button" class="hero__enter" dir="rtl">تخطّي</button></div></template><script>(()=>{
+  const root=document.documentElement, template=document.getElementById('opening-stage');
+  const stage=template.content.firstElementChild;
+  template.remove();
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const key='papillon-welcome-128'
+  const here=new URL(location.href),replay=here.searchParams.get('intro')==='1'
+  if(replay){
+    here.searchParams.delete('intro')
+    try{history.replaceState(history.state,'',here)}catch{}
+  }
+  try {
+    if(motion.matches || navigator.connection?.saveData || location.hash || !stage.animate || (!replay&&sessionStorage.getItem(key)))return stage.remove();
+    sessionStorage.setItem(key,'1');
+  } catch { if(motion.matches||location.hash||!stage.animate)return stage.remove(); }
+
+  const events=['pointerdown','touchstart','keydown','wheel','click','pagehide'];
+  let active=true, closed=true, start, decoded=false;
+  const select=s=>stage.querySelector(s);
+  const atlas=select('.thread img');
+  const animations=[], timers=[];
+  function at(ms,fn){
+    timers.push(setTimeout(()=>{
+      if(!active)return;
+      try{fn()}catch{finish('error')}
+    },Math.max(0,start+ms-performance.now())));
+  }
+  const mark=label=>performance.mark('papillon-'+label);
+  function reveal(){
+    if(!closed)return;
+    closed=false;
+    root.classList.remove('entrance-pending');
+    stage.remove();
+    mark('overlay-gone');
+  }
+  function finish(reason){
+    if(!active)return;
+    active=false;
+    reveal();
+    animations.forEach(a=>a.cancel());
+    events.forEach(e=>window.removeEventListener(e,dismiss,true));
+    motion.removeEventListener('change',dismiss);
+    timers.forEach(clearTimeout);
+    clearTimeout(watchdog);
+    root.dataset.entrance=reason;
+    mark('hero-settled');
+  }
+  function dismiss(e){
+    if(e?.type==='keydown'&&['Shift','Alt','Control','Meta'].includes(e.key))return;
+    finish('dismissed')
+  }
+  let watchdog=setTimeout(()=>finish('timeout'),4000);
+  events.forEach(e=>window.addEventListener(e,dismiss,{capture:true,passive:true}));
+  motion.addEventListener('change',dismiss);
+  root.append(stage);
+  root.classList.add('entrance-pending');
+  mark('overlay-armed');
+
+  // All effects use the same document clock, including the sprite frame steps.
+  function play(el,frames,delay,duration,easing='linear'){
+    const effect=el.animate(frames,{duration,delay,easing,fill:'both'});
+    effect.startTime=start;
+    animations.push(effect);
+  }
+  function begin(time){
+    if(!active || start!==undefined)return;
+    start=time;
+    // Keep pre-paint failure protection, then use the same epoch as the motion timeline.
+    clearTimeout(watchdog);
+    watchdog=setTimeout(()=>finish('timeout'),Math.max(0,start+4000-performance.now()));
+    const cubic='cubic-bezier(.33333,1,.66667,1)';
+    play(select('.hero__welcome'),[
+      {opacity:0,transform:'translateY(9px)',easing:cubic},
+      {opacity:1,transform:'translateY(0)',offset:.19},
+      {opacity:1,transform:'translateY(0)',offset:.78},
+      {opacity:0,transform:'translateY(-7px)'}
+    ],0,1880);
+    play(select('.hero__enter'),{opacity:[1,0]},1860,230);
+    at(2090,()=>{select('.hero__enter').hidden=true});
+    // One strip. Wind through the baked turns, seat the knot, then pull it free.
+    const strip=select('.thread');
+    const pose=(index,ms)=>({
+      transform:'translate('+(-100*(index%6)/6)+'%,'+(-100*Math.floor(index/6)/6)+'%)',
+      offset:ms/2200,easing:'steps(1,end)'
+    });
+    const frames=[];
+    for(let i=0;i<36;i++)frames.push(pose(35-i,i*600/36));
+    for(let i=0;i<36;i++)frames.push(pose(i,1600+i*600/36));
+    frames.push(pose(35,2200));
+    play(atlas,frames,0,2200);
+    const contour=(loose,tied)=>[
+      {opacity:loose,offset:0,easing:'steps(1,end)'},
+      {opacity:tied,offset:600/1600,easing:'steps(1,end)'},
+      {opacity:loose,offset:1}
+    ];
+    play(select('.tied-mark'),contour(0,1),0,1600);
+    play(strip,contour(1,0),0,1600);
+    play(strip,[
+      {transform:'translate(-12%,10%) rotate(-10deg) scale(1.24)',easing:'cubic-bezier(.24,.68,.3,1)'},
+      {transform:'translate(0,0) rotate(0deg) scale(1)',offset:600/2600},
+      {transform:'translate(0,0) rotate(0deg) scale(1)',offset:1600/2600,easing:'ease-in'},
+      {transform:'translate(1vw,-2vh) scale(1.12)',offset:1960/2600,easing:'ease-out'},
+      {transform:'translate(8vw,-6vh) scale(1.72)',offset:2200/2600,easing:'cubic-bezier(.43,.02,.64,1)'},
+      {transform:'translate(calc(55vw + 230px),calc(-25vw - 96px)) scale(2)'}
+    ],0,2600);
+    play(select('.hero__intro-mark'),[
+      {transform:'scale(1)',easing:cubic},
+      {transform:'scale(1.045)',offset:.5,easing:'ease-in-out'},
+      {transform:'scale(1)'}],510,190);
+    at(320,()=>{
+      const word=select('.hero__intro-text');
+      if(root.lang==='ar'){
+        play(word,{opacity:[0,1],transform:['translateY(6px)','none']},500,510,cubic);
+      }else{
+        play(word,{transform:['translateX(-100%)','translateX(0%)']},500,510,cubic);
+        play(word.firstElementChild,{transform:['translateX(100%)','translateX(0%)']},500,510,cubic);
+      }
+      play(word.parentElement,{opacity:[1,0]},1720,240,cubic);
+      for(const [i,door] of stage.querySelectorAll('.hero__door').entries())
+        play(door,{transform:['translate3d(0,0,0) rotateY(0deg)','translate3d('+(i?103:-103)+'%,0,0) rotateY('+(i?30:-30)+'deg)']},2200,400,'cubic-bezier(.58,0,.23,1)');
+    });
+    at(715,()=>root.classList.add('warm-head'));
+    at(890,()=>root.classList.add('warm-title'));
+    at(1370,()=>root.classList.add('warm-work'));
+    at(1600,()=>{
+      if(!decoded || decoded>start+1600)finish('decode-timeout');
+      else mark('unthread');
+    });
+    at(2600,()=>{
+      reveal();
+      document.querySelectorAll('.hero__motion,.hero__scroll').forEach((el,i)=>{
+        play(el,{transform:['perspective(1080px) translateY('+(i===0?30:19)+'px) rotateX(-8deg)','perspective(1080px) translateY(0) rotateX(0deg)']},2600+i*60,700,'cubic-bezier(.215,.61,.355,1)');
+      });
+    });
+    at(3450,()=>finish('complete'));
+  }
+  function launch(time){
+    try{begin(time)}catch{finish('error')}
+  }
+  try{
+    atlas.addEventListener('error',()=>finish('asset-error'),{once:true});
+    const ready=()=>{
+      atlas.decode().then(()=>{decoded=performance.now();mark('atlas-ready')},()=>finish('asset-error'));
+    };
+    if(atlas.complete && atlas.naturalWidth)ready();
+    else atlas.addEventListener('load',ready,{once:true});
+    if(window.PerformanceObserver && PerformanceObserver.supportedEntryTypes.includes('paint')){
+      const observer=new PerformanceObserver((list)=>{
+        const paint=list.getEntries().find(e=>e.name==='first-paint');
+        if(!paint)return;
+        observer.disconnect();
+        launch(paint.startTime);
+      });
+      observer.observe({type:'paint',buffered:true});
+      const fallback=performance.now();
+      timers.push(setTimeout(()=>{observer.disconnect();launch(performance.getEntriesByName('first-paint')[0]?.startTime ?? fallback)},650));
+    }else requestAnimationFrame(launch);
+  }catch{finish('error')}
+})();
+</script><meta name="description" content="الهدية لهم. والتوقيع لك."><meta property="og:title" content="بابيون · هدايا تُصنع حسب الطلب"><meta property="og:description" content="الهدية لهم. والتوقيع لك."><script>try{sessionStorage.removeItem("papillon-inquiry-draft");localStorage.removeItem("papillon-locale")}catch{}</script>
+<meta property="og:image" content="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/assets/tray-1200.webp"><meta property="og:image:alt" content="صينية شوكولاتة بابيون بالورد العاجي">
+<link rel="canonical" href="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/ar/"><meta property="og:url" content="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/ar/"><meta name="twitter:card" content="summary"><link rel="alternate" hreflang="en" href="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/"><link rel="alternate" hreflang="ar" href="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/ar/"><link rel="alternate" hreflang="x-default" href="https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/#organisation","@type":"Organization","name":"Papillon","url":"https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/"},{"@id":"https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/#atelier","@type":"LocalBusiness","name":"Papillon Atelier","url":"https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/","parentOrganization":{"@id":"https://papillon-atelier-refinement.ahmedramy-713.chatgpt.site/#organisation"},"location":{"@type":"City","name":"Cairo","containedInPlace":{"@type":"Country","name":"Egypt"}}}]}</script>
+<script defer src="/assets/control-system.js"></script>
+<script src="/assets/vitrine-motion.js" defer></script><script defer src="/assets/signature.js"></script>
+<script defer src="/assets/mobile-menu.js"></script>
+<style>.hero__entrance{display:none;position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none;color:#f5ede1;direction:ltr;perspective:155vmax}
+.hero__welcome{display:flex;gap:16px;align-items:center;justify-content:center;margin-bottom:clamp(18px,3.25vh,34px);font:500 .84rem/1.6 var(--sans,system-ui);letter-spacing:.21em;text-transform:uppercase}
+:lang(ar) .hero__welcome{font-size:1.12rem;letter-spacing:0}
+.hero__welcome:before,.hero__welcome:after{content:"";height:1px;width:37px;background:currentColor;opacity:.5}
+.hero__door[data-side=left]{transform-origin:left center;background:linear-gradient(106deg,#3a0b14 27%,#521627 88%,#390f1c)}
+.hero__door[data-side=right]{transform-origin:right center;background:linear-gradient(74deg,#390f1c,#521627 12%,#3a0b14 73%)}
+.hero__enter{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));inset-inline:0;margin:auto;min-height:44px;width:max-content;color:inherit;background:none;border:0;padding:6px 20px;font:400 .92rem/1.45 var(--sans,system-ui);pointer-events:auto;cursor:pointer}
+.hero__enter:focus-visible{outline:2px solid currentColor}
+.hero__enter span{margin-inline-start:.4em}
+
+.entrance-pending .hero__entrance{display:block}
+.entrance-pending :is(.header,.hero .wrap){opacity:0}
+.hero__door{position:absolute;inset-block:0;width:50.1%;background:var(--dark)}
+.hero__door[data-side=left]{left:0}
+.hero__door[data-side=right]{right:0}
+.hero__intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-inline:16px}
+.hero__intro-mark{position:relative;width:120px;aspect-ratio:96/58;flex:none}
+.tied-mark{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.thread{direction:ltr;position:absolute;left:-50%;top:-75.86207%;width:250%;height:227.58621%;overflow:hidden;transform-origin:40% 62.121212%;transform:translate(-12%,10%) rotate(-10deg) scale(1.24)}
+.thread img{transform:translate(-83.333333%,-83.333333%);width:600%;max-inline-size:none;height:600%}
+.hero__intro-name{font:400 4rem/4rem var(--display);letter-spacing:-.02em;margin:16px 0 0}
+.hero__intro-text>span,.hero__intro-text{display:block}
+:lang(en) .hero__intro-text{overflow:hidden;padding:12px 0;margin:-12px -4px}
+:lang(ar) .hero__intro{direction:rtl}
+:lang(ar) .hero__intro-name{line-height:5.125rem;letter-spacing:0;margin:12px 0 0}
+@media(max-width:767px){
+ .hero__intro-mark{width:88px}
+ .hero__intro-name{font-size:3rem;line-height:3.125rem;margin:12px 0 0}
+ :lang(ar) .hero__intro-name{line-height:4rem;margin:8px 0 0}
+ .header.home-glass:has(details[open]){background:var(--dark)}
+}
+:lang(en) .hero__intro-text{transform:translateX(-100%)}
+:lang(en) .hero__intro-text>span{padding-inline:4px;transform:translateX(100%)}
+:lang(ar) .hero__intro-text{opacity:0}
+
+</style><link rel="stylesheet" href="/assets/kit-fonts.css"><link rel="stylesheet" href="/assets/page-chrome.css"><link rel="stylesheet" href="/assets/house.css"><link rel="stylesheet" href="/assets/home-hero.css"><link rel="stylesheet" href="/assets/desk-story.css"><link rel="stylesheet" href="/assets/atelier-system.css"><link rel="stylesheet" href="/assets/collections.css"><script defer src="/assets/atelier-experience.js"></script></head>
+<body data-page="home" data-type-preview="home"><a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="header pap-nav home-glass dark"><div class="wrap header__row rtl-phone-order"><a aria-current="page" class="wordmark" href="/ar/"><img width="96" height="50" src="/assets/mark.png" alt="">بابيون</a><nav class="pap-nav-primary" aria-label="القائمة الرئيسية"><a class="ui" href="/ar/catalogue/">الكتالوج</a><a class="ui" href="/ar/corporate/">هدايا الشركات</a><a class="ui" href="/ar/celebrations/">المناسبات</a><a class="ui" href="/ar/inquiry/#studio">استوديو 3D</a></nav><details><summary class="ui" data-open="القائمة" data-close="إغلاق">القائمة</summary></details><div class="header__end"><a class="ui header__inquiry" href="/ar/inquiry/">اطلب عرض سعر</a><a class="ui pap-nav-language" data-locale lang="en" href="/">English</a></div><nav class="menu-nav" aria-label="القائمة الرئيسية"><a class="ui" href="/ar/catalogue/">الكتالوج</a><a class="ui" href="/ar/corporate/">هدايا الشركات</a><a class="ui" href="/ar/celebrations/">المناسبات</a><a class="ui" href="/ar/inquiry/#studio">استوديو 3D</a><a class="ui" href="/ar/atelier/">الأتيليه</a><a class="ui" href="/ar/orders/">طلبات عروض الأسعار</a><a class="ui pap-menu-language" data-locale lang="en" href="/">English</a></nav></div></header>
+<main id="main">
+<section class="hero dark vitrine" id="vitrine" aria-labelledby="opening">
+<div class="hero__field" aria-hidden="true"><div class="silk-back"></div></div>
+<div class="edge-silk" aria-hidden="true"></div><div class="vitrine-layout">
+<div class="vitrine-copy">
+<p class="vitrine-credit">القاهرة<i aria-hidden="true"></i>أتيليه الهدايا</p>
+<h1 class="hero__motion" id="opening"><span>الهدية لهم.</span> <span>والتوقيع لك.</span></h1>
+<p class="lead hero__motion">هدايا تُصنع حسب الطلب للشركات والمناسبات، وتُخصّص باسمك أو شعارك.</p><div class="hero__links hero__motion"><a class="ui" href="/ar/inquiry/?track=corporate#studio" title="للشركات: ابدأ بطقم">صمّم هدية لشركتك</a><a class="home-occasion-link" href="/ar/catalogue/?track=celebrations"><span class="long-label" title="للمناسبات: تصفّح القطع">تصفّح هدايا المناسبات</span><span class="short-label">للمناسبات</span></a></div>
+</div>
+<figure class="showcase" aria-labelledby="case-caption">
+<div class="case-frame">
+<img class="case-print" fetchpriority="high" width="1040" height="1040" src="/assets/vitrine-open.webp" alt="علبة نبيتي مفتوحة تضم دفترًا وقلمًا ذهبيًا وحافظة بطاقات">
+<canvas aria-hidden="true" hidden></canvas>
+</div>
+<figcaption id="case-caption"><button type="button" class="case-control" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35"><path d="M3 10v9l9 3 9-3v-9M12 13v9M2 8l10-5 10 5-10 5z"/></svg><span>افتح العلبة</span></button></figcaption>
+</figure>
+</div></section>
+<section class="doors light" id="doors"><div class="wrap"><nav class="folio" aria-label="المجموعات">
+ <div class="folio-top"><span>المجموعات</span><a class="ui" href="inquiry/?track=corporate&amp;bulk=1#inquiry-section">طلبات الشركات والكميات </a></div>
+ <a href="celebrations/" class="folio-entry">
+ <span class="folio-photo"><picture class="editorial-image"><source type="image/avif" srcset="/assets/tray-480.avif 480w, /assets/tray-800.avif 800w" sizes="(max-width:680px) 86px, 160px"><img src="/assets/tray-480.webp" srcset="/assets/tray-360.webp 360w, /assets/tray-480.webp 480w, /assets/tray-800.webp 800w, /assets/tray-1200.webp 1200w" sizes="(max-width:680px) 86px, 160px" loading="lazy" fetchpriority="low" decoding="async" alt="" ></picture></span>
+ <span class="folio-item"><strong>المناسبات</strong><span>صواني فضة وتوزيعات وشوكولاتة مطبوعة</span></span>
+ </a>
+ <a href="corporate/" class="folio-entry">
+ <span class="folio-photo"><picture class="editorial-image"><source type="image/avif" srcset="/assets/desk-480.avif 480w, /assets/desk-800.avif 800w" sizes="(max-width:680px) 86px, 160px"><img src="/assets/desk-480.webp" srcset="/assets/desk-360.webp 360w, /assets/desk-480.webp 480w, /assets/desk-720.webp 720w, /assets/desk-1200.webp 1200w" sizes="(max-width:680px) 86px, 160px" loading="lazy" decoding="async" alt="" ></picture></span>
+ <span class="folio-item"><strong>الشركات</strong><span>أطقم ترحيب وهدايا مكتبية وموسمية</span></span>
+ </a>
+ <a href="/ar/catalogue/" class="folio-entry">
+ <span class="folio-photo"><picture class="house-cover"><source media="(max-width:760px)" srcset="/assets/catalogue-power-bank-400.webp 400w,/assets/catalogue-power-bank-720.webp 720w" sizes="104px"><img src="/assets/catalogue-power-bank-640.webp" srcset="/assets/catalogue-power-bank-400.webp 400w, /assets/catalogue-power-bank-640.webp 640w, /assets/catalogue-power-bank-1000.webp 1000w" sizes="160px" width="640" height="800" alt="" loading="lazy" decoding="async"></picture></span>
+ <span class="folio-item"><strong>الكتالوج</strong><span>تصفّح جميع القطع (<bdi dir="ltr">32</bdi> قطعة)</span></span>
+ </a>
+</nav>
+<section class="home-example" aria-labelledby="tin-title">
+<h2 id="tin-title">جوا علبة رمضان.</h2>
+<figure><div class="tin-window"><picture class="tin-photo"><source media="(max-width:900px)" srcset="/assets/ramadan-360.webp 360w, /assets/ramadan-720.webp 720w" sizes="(max-width:760px) 88vw,40vw"><img alt="علبة رمضان الحمراء مفتوحة، بداخلها فناجين مطبوعة وتمر وتين مجفف" loading="lazy" src="/assets/ramadan-800.webp" srcset="/assets/ramadan-360.webp 360w, /assets/ramadan-480.webp 480w, /assets/ramadan-800.webp 800w, /assets/ramadan-1200.webp 1200w" sizes="(min-width:901px) min(37vw, 560px), (min-width:761px) 48vw, calc(100vw - 40px)" width="800" height="1067"></picture></div><figcaption>تفصيل من طلب خاص · فناجين مطبوعة</figcaption></figure>
+<p class="hero-quote-reassurance">طُبع الهلال على الغطاء والفوانيس على الفناجين لطلب رمضان واحد. شاهد النقوش عن قرب أو جرّب شعارك.</p>
+<div class="home-example-links"><a class="fast-set" href="catalogue/?q=رمضان">اكتشف الطقم</a><a class="quiet-preview" href="/ar/inquiry/?gift=ramadan#proofs">جرّب شعارك</a></div>
+</section><section id="desk-study" class="desk-story" aria-labelledby="desk-title">
+ <div class="desk-scene" dir="ltr" role="img" aria-label="تصوّر تصميمي لدفتر وقلم وحافظة بطاقات في علبة بغطاء مفصلي">
+  <div class="case-shadow"></div>
+  <div class="desk-case">
+   <div class="case-base"></div><div class="case-wall case-wall-front"></div><div class="case-wall case-wall-right"></div><div class="case-wall case-wall-left"></div>
+   <div class="case-insert">
+    <div class="leather-book"><i class="stamp-bow"></i><i class="book-band"></i></div>
+    <div class="writing-pen"><i></i></div>
+    <div class="leather-wallet"><i class="stamp-bow"></i></div>
+   </div>
+   <div class="case-lid"><div class="case-face"><i class="stamp-bow"></i></div><div class="case-lining"><i class="stamp-bow"></i></div></div>
+  </div>
+ </div>
+ <div class="desk-copy">
+  <h2 id="desk-title">بصمة واحدة.<br>ثلاث قطع.</h2>
+  <p>دفتر وقلم وحافظة بطاقات. اختار لون الطقم، وبعدها ضيف شعارك في الاستوديو.</p>
+  <div class="desk-tools" hidden></div><div class="desk-actions"><a href="inquiry/?kit=executive&amp;finish=claret&amp;edge=gold#studio">صمّم هذا الطقم </a><button type="button" class="study-toggle" aria-pressed="true" hidden>أغلق العلبة</button></div>
+ </div>
+</section></div></section><section class="wrap how21"><div><p class="micro">من الفكرة للتسليم</p><h2>قبل ما نبدأ التنفيذ.</h2><p>اختار طقم أو ابعت صورة للفكرة. بنأكد معاك العدد والميعاد والسعر، وبنبعت لك التصميم للموافقة قبل التنفيذ.</p><a class="fast-set" href="inquiry/">اطلب عرض سعر</a><a class="quiet-preview" href="atelier/">تصفّح أعمالنا</a></div><img src="/assets/giving-480.webp" srcset="/assets/giving-480.webp 480w,/assets/giving-800.webp 800w,/assets/giving-1200.webp 1200w" sizes="(max-width:760px) 90vw,45vw" width="1200" height="800" loading="lazy" decoding="async" alt="تصوّر لهدية نبيتي بفيونكة عاجية تنتقل من يد لأخرى"></section><section class="seal-invite"><picture class="editorial-image"><source type="image/avif" srcset="/assets/atelier-480.avif 480w, /assets/atelier-800.avif 800w" sizes="(max-width:760px) 100vw, 48vw"><img loading="lazy" decoding="async" alt="" src="/assets/atelier-800.webp" srcset="/assets/atelier-480.webp 480w, /assets/atelier-800.webp 800w, /assets/atelier-1200.webp 1200w" sizes="(max-width:760px) 100vw, 48vw"></picture><div><h2>اسمان وختم واحد.</h2><p>شاهد الاسمين والتاريخ على ختم ذهبي، ثم احفظ التصميم لمشاركته مع عائلتك.</p><a class="atelier-button" href="/ar/customise/">خصّص الختم</a></div></section></main><footer class="house-foot" id="contact">
+ <div class="house-inner">
+ <div class="house-invite"><h2>كل طلب يبدأ بمحادثة.</h2>
+ <a href="/ar/inquiry/">اطلب عرض سعر</a></div>
+ <div class="house-directory">
+ <div class="house-address"><p>بابيون · القاهرة، مصر</p><dl class="business-contact business-contact--footer" aria-label="بيانات التواصل"><div><dt>البريد</dt><dd><a href="mailto:ahmedramyeais@gmail.com"><bdi dir="ltr">ahmedramyeais@gmail.com</bdi></a></dd></div><div><dt>الهاتف</dt><dd><a href="tel:+201066887759"><bdi dir="ltr">+20 10 6688 7759</bdi></a></dd></div></dl></div>
+ <nav aria-label="المجموعات"><a href="/ar/catalogue/">الكتالوج</a><a href="/ar/corporate/">للشركات</a><a href="/ar/celebrations/">للمناسبات</a><a href="/ar/atelier/">الأتيليه</a><a href="/ar/customise/">خصّص الختم</a></nav>
+ <nav aria-label="المساعدة"><a href="/ar/orders/">طلبات عروض الأسعار</a><a href="/ar/how-it-works/">خطوات الطلب</a><a href="/ar/planning/">التخطيط للطلب</a><a href="/ar/occasions/">المناسبات</a><a href="/ar/contact/">تواصل معنا</a><a href="/ar/faq/">أسئلة شائعة</a></nav>
+ </div>
+ <div class="house-legal"><a href="/ar/privacy/">الخصوصية</a><a href="/ar/terms/">الشروط</a><a href="/ar/purchase-terms/">شروط الشراء</a><a href="/ar/cookie-preferences/">تفضيلات ملفات الارتباط</a><div class="footer-motion-dock"><a class="silk-switch" href="?intro=1">أعد مشاهدة المقدّمة</a></div></div>
+ </div></footer>
+
+<script>(function(){
+  const menu=document.querySelector('details');
+  if(menu){
+    const summary=menu.querySelector('summary');
+    const sync=()=>{summary.textContent=menu.open?summary.dataset.close:summary.dataset.open};
+    menu.addEventListener('toggle',sync);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;summary.focus()}});
+    menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.open=false}));
+  }
+  const locale=[...document.querySelectorAll('[data-locale]')];
+  locale.forEach(a=>a.addEventListener('click',()=>{
+    const target=new URL(a.href); target.search=location.search;target.hash=location.hash;a.href=target;
+
+  }));
+})();</script><script src="/assets/edition.js" defer></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b7b6606edfad76',t:'MTc5NzUyOTIyMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b7b6606edfad76',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>

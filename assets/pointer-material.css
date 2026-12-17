@@ -1,0 +1,18 @@
+/* Motion belongs to the image and the material behind the content, never to its hit area. */
+.material-pointer-light {
+ position:absolute;left:0;top:0;inline-size:192px;block-size:148px;pointer-events:none;
+ background:radial-gradient(ellipse at center,rgba(243,235,220,.30),rgba(243,235,220,.10) 43%,transparent 70%);
+ opacity:0;contain:strict;will-change:transform,opacity;transition:opacity 160ms ease-out;
+}
+
+#main :is(.business20.dark,.page-hero.dark) { position:relative;isolation:isolate; }
+.material-pointer-plane { position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none; }
+.hero__field>.material-pointer-plane { z-index:1; }
+.material-pointer-light.is-lit { opacity:.23; }
+#gallery .plate__photo img.material-pointer-photo {
+ scale:1.027;will-change:translate,scale;transform-origin:center;
+}
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
+ .material-pointer-light { display:none!important; }
+ #gallery .plate__photo img.material-pointer-photo { translate:none!important;scale:none!important;will-change:auto; }
+}

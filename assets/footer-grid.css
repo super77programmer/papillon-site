@@ -1,0 +1,75 @@
+body .signoff .footer__inner {
+ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem 2rem;
+ padding-block:clamp(2rem,4vw,3.5rem); align-items:start;
+}
+body .signoff .footer__inner :is(.contact-row,.colophon,.help-footer,.footnote) {
+ margin:0; border:0; padding:0; min-inline-size:0;
+}
+body .signoff .footer__inner :is(.contact-row,.colophon,.help-footer) {
+ display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:.3rem;
+}
+body .signoff .footer__inner .business-contact--footer {
+ padding:0; margin:0; max-inline-size:33ch; align-self:start; color:var(--pap-quiet-inverse);
+}
+@media(min-width:768px) {
+ body .signoff .footer__inner .contact-row { grid-column:1; grid-row:1; }
+ body .signoff .footer__inner .colophon { grid-column:2; grid-row:1; }
+ body .signoff .footer__inner .help-footer:not(:last-child) { grid-column:3; grid-row:1; }
+ body .signoff .footer__inner .help-footer:last-child { grid-column:3; }
+ body .signoff .footer__inner .footnote { grid-column:2; }
+ body .signoff .footer__inner .business-contact--footer { grid-column:1; }
+}
+body .signoff .footer__inner .contact-row .reach { display:flex; align-items:start; flex-direction:column; gap:.15rem; width:100%; min-inline-size:0; }
+body .signoff .footer__inner .contact-row h2 {   margin-block:.4rem; }
+body .signoff .footer__inner .colophon nav { align-items:start; justify-content:start; gap:.5rem; }
+body .signoff .footer__inner .footnote a,body .signoff .footer__inner .help-footer a { min-block-size:44px; }
+body .signoff .footer__inner .contact-row .reach > a:first-child {
+ color:var(--pap-oxblood);background:var(--pap-ivory);
+}
+@media(max-width:767px) {
+ body .signoff .footer__inner {
+  grid-template: auto / minmax(0,1fr);
+  grid-auto-flow:row;
+  gap:var(--pap-space-16,16px);
+ }
+ /* The whole group gets the only track; no desktop placement can create an implicit column. */
+ body .signoff .footer__inner > * {
+  grid-area:auto / 1 / auto / -1;
+  inline-size:100%;min-inline-size:0;max-inline-size:none;box-sizing:border-box;
+  padding-block-start:var(--pap-space-8,8px);border-block-start:1px solid var(--pap-rule-inverse);
+ }
+ body .signoff .footer__inner .contact-row {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:var(--pap-space-8,8px);
+ }
+ body .signoff .footer__inner :is(.contact-row .reach,.footnote,.colophon nav) {
+  display:grid;grid-template-columns:minmax(0,1fr);inline-size:100%;min-inline-size:0;
+ }
+ body .signoff .footer__inner .contact-row .reach > a:first-child {
+  display:flex;align-items:center;justify-content:space-between;inline-size:100%;min-block-size:48px;box-sizing:border-box;
+  padding-inline:var(--pap-space-16,16px);
+ }
+ body .signoff .footer__inner .contact-row .reach > a:nth-child(2) {margin-block-start:0}
+ body .signoff .footer__inner :is(a,p,span,bdi,h2,dd,dt) {
+  min-inline-size:0;word-break:normal;overflow-wrap:normal;hyphens:none;
+ }
+ body .signoff .footer__inner .location-line {display:block}
+ body .signoff .footer__inner .location-line::before {margin-inline-end:var(--pap-space-8,8px)}
+}
+
+/* Keep the full phone number readable in either writing direction. */
+body footer .business-contact.business-contact--footer{
+ display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;
+ margin:0;max-inline-size:100%;width:100%;min-inline-size:0;
+}
+body footer .business-contact.business-contact--footer dt{font:500 .88rem/1.35 var(--sans);opacity:.85}
+body footer .business-contact.business-contact--footer dd{margin:0}
+body footer .business-contact.business-contact--footer dd a,
+body .contact-page .business-contact dd a{
+ display:inline-flex;align-items:center;max-inline-size:100%;min-height:44px;
+ font-size:1rem;line-height:1.35;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em
+}
+body footer.signoff .footer__inner .business-contact dd a bdi,
+body .contact-page .business-contact dd a bdi{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;letter-spacing:0}
+@media(min-width:768px){
+ body .signoff .footer__inner .business-contact--footer{grid-row:2;grid-column:1}
+}
