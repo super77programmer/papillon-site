@@ -1,0 +1,23 @@
+/* The help pages use the same burgundy opening and ruled paper as the order guide. */
+@layer atelier {
+ #main .help-hero {background:var(--night)!important;color:var(--shell)!important;padding:0;border:0}
+ #main .help-frame {width:var(--measure)!important;max-width:1280px!important;margin-inline:auto}
+ #main .help-spread {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;
+  gap:clamp(28px,6vw,88px);padding-block:clamp(32px,4vw,60px);
+ }
+ #main .help-copy h1 {
+  color:var(--shell)!important;font:400 var(--display-size)/var(--line) var(--h-serif)!important;
+  letter-spacing:var(--tracking);margin:0;text-wrap:balance;
+ }
+ #main .help-copy .micro {display:block;color:var(--thread)!important;margin:0 0 12px}
+ #main .help-copy p:not(.micro) {color:var(--shell)!important;max-inline-size:52ch;line-height:1.65}
+ #main .help-photo {margin:0;min-inline-size:0}
+ #main .help-photo img {
+  display:block;inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover;
+ }
+ @media(max-width:760px) {
+  #main .help-spread {grid-template-columns:minmax(0,1fr);gap:20px;padding-block:28px}
+  #main .help-photo img {aspect-ratio:2}
+ }
+}

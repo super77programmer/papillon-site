@@ -91,7 +91,7 @@
   .pap-dock .pap-dock__item:hover:not([aria-current="page"]) {background:color-mix(in srgb,var(--dock-paper) 12%,transparent)}
  }
  /* Site overlays keep their own controls and focus order. */
- body:has(dialog[open], .header details[open]) > .pap-dock {display:none}
+ body:has(dialog[open]) > .pap-dock {display:none}
  body:has(> .pap-dock) > .carry:not([hidden]) {
   inset-block-end:calc(var(--dock-clearance) + 8px)!important;
   padding-block-end:0;
@@ -113,4 +113,36 @@
  body:has(> .pap-dock) #main #vitrine .vitrine-credit {margin-block-end:8px}
  body:has(> .pap-dock) #main #vitrine .lead.hero__motion {margin-block-start:10px!important}
  body:has(> .pap-dock) #main #vitrine .hero__links {margin-block-start:12px!important}
+}
+
+/* The phone header hands navigation to the dock, not to a duplicate menu. */
+@layer atelier {
+ @media (max-width:760px) {
+  body:has(> .pap-dock) .header.pap-nav .header__row {
+   justify-content:center!important;
+  }
+  body:has(> .pap-dock) .header.pap-nav .header__row > :is(details, .menu-nav, .header__end) {
+   display:none!important;
+  }
+  body:has(> .pap-dock) .header.pap-nav .header__row > .wordmark {
+   margin-inline:auto!important;
+  }
+ }
+}
+
+/* Keep the existing desktop action; its equivalent lives at the head
+   of Collections on phones. Never expose both copies at one width. */
+.home-occasion-phone {display:none}
+@media (max-width:760px) {
+ body[data-page=home] #main #vitrine .hero__links > .home-occasion-link {display:none!important}
+ body[data-page=home] #main #doors .home-occasion-phone {
+  display:inline-flex;align-items:center;min-block-size:44px;margin-block-end:12px;
+  color:var(--wine);font:500 var(--copy)/1.4 var(--h-sans);text-decoration:underline;
+  text-underline-offset:5px;
+ }
+ body[data-page=home] #main #vitrine .showcase > figcaption {
+  position:absolute;inset-inline:0;inset-block-end:0;margin:0;
+  min-block-size:44px;
+ }
+ body[data-page=home] #main #vitrine .case-control {min-height:44px}
 }

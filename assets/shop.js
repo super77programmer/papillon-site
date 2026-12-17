@@ -1075,13 +1075,10 @@ if(form){
     const mobileDock=node('div','','studio-mobile-dock')
     model.append(mobileDock)
     const reflow=()=>{
-      if(compact.matches){
-        mobileDock.append(tabs)
-        foot.before(concept)
-      }else{
-        head.after(tabs)
-        model.append(concept)
-      }
+      if(compact.matches)mobileDock.append(tabs)
+      else head.after(tabs)
+      // The contents summary belongs to the controls, not the sticky stage.
+      foot.before(concept)
     }
     reflow()
     compact.addEventListener('change',reflow)
