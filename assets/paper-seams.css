@@ -1,0 +1,57 @@
+/* Photo is the upper layer's source: no painted spacer above the edge. */
+:root {
+ --seam-wine:#711b34;
+ --seam-ivory:#fcf8f1;
+ --seam-veil:linear-gradient(to bottom,rgba(113,27,52,0),#711b34);
+ --seam-paper-stops:#711b34 0px,#711b34 1px,#7d3044 26.667px,#8b4a5b 53.333px,
+  #955564 80px,#a66f7b 106.667px,#b38d95 133.333px,#c2aab0 160px,
+  #d1c6c8 186.667px,#e5dee0 213.333px,#fcf8f1 240px;
+}
+[data-paper-seam] {
+ display:block;inline-size:100%;min-inline-size:0;block-size:240px;
+ margin:0;padding:0;border:0;pointer-events:none;
+ background:linear-gradient(to bottom in srgb,var(--seam-paper-stops));
+}
+[data-paper-seam="flat"] {
+ block-size:300px;
+ background:linear-gradient(to bottom in srgb,var(--night,#210810),var(--seam-wine)) top / 100% 60px no-repeat,
+  linear-gradient(to bottom in srgb,var(--seam-paper-stops)) bottom / 100% 240px no-repeat;
+}
+/* An absolute, non-interactive veil cannot move a grid item or cover a control. */
+[data-paper-hero],[data-seam-mount],.seam-plate-image {position:relative}
+[data-paper-hero] {isolation:isolate}
+[data-paper-hero] > :is(.wrap,.help-frame,.process-measure,.vitrine-layout) {position:relative;z-index:1}
+.seam-hero-veil,.seam-photo-veil {
+ display:block;position:absolute;inset:auto 0 0;
+ block-size:min(60px,100%);margin:0;padding:0;border:0;
+ background:var(--seam-veil);pointer-events:none;z-index:1;
+}
+.seam-hero-veil {z-index:0}
+.seam-plate-group,.seam-plate-image {display:block;min-inline-size:0}
+.seam-plate-image > picture {display:block}
+.seam-plate-image > img {display:block}
+.occasion-plate--portrait .seam-plate-image {width:fit-content;max-inline-size:100%;margin-inline:auto}
+#main .seal-photo-plate .seam-photo-veil {z-index:2}
+/* The next pale editorial tint already has its own surface; join it on that surface. */
+#main > [data-paper-seam="photo"] + .procurement {
+ background-image:linear-gradient(to bottom in srgb,var(--seam-ivory),var(--linen))!important;
+ background-size:100% 140px!important;background-repeat:no-repeat!important;
+}
+@media(max-width:760px) {
+ body #main .how21 > .seam-plate-group {grid-row:1}
+}
+
+#main #vitrine .case-frame .seam-photo-veil {z-index:1}
+
+/* Clip the photo's inspection transform, not the veil or the paper caption.
+   Retain existing one-pixel band borders as part of the exact colour join. */
+.seam-plate-image {overflow:clip}
+@layer atelier {
+ body #main[data-editorial-route] [data-paper-hero],
+ body #main [data-paper-hero] {border-block-end-color:var(--seam-wine)!important}
+}
+/* Join adjacent compositing layers even when the band ends on a half pixel. */
+[data-paper-seam]:not([data-paper-seam="flat"]) {position:relative}
+[data-paper-seam]:not([data-paper-seam="flat"])::before {
+ content:"";position:absolute;inset:-1px 0 auto;block-size:2px;background:var(--seam-wine);
+}
